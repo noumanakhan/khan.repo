@@ -2,12 +2,33 @@
 
 import Link from "next/link";
 import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Container } from "@/components/container";
 import { LinkButton } from "@/components/button";
 import { ChevronDown, Mail } from "lucide-react";
 import Image from "next/image";
 import dp from "./dp.jpeg";
+import heroBg from "../../hero.jpeg";
+
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
+function parseObjectPositionOffset(
+  token: string,
+  containerSize: number,
+  renderedSize: number
+): number {
+  if (token === "left" || token === "top") return 0;
+  if (token === "right" || token === "bottom") return containerSize - renderedSize;
+  if (token === "center") return (containerSize - renderedSize) * 0.5;
+  if (token.endsWith("%")) {
+    return (containerSize - renderedSize) * (parseFloat(token) / 100);
+  }
+  if (token.endsWith("px")) {
+    return parseFloat(token);
+  }
+  return (containerSize - renderedSize) * 0.5;
+}
 
 // Reusable scroll-reveal wrapper
 function FadeUp({
@@ -35,6 +56,104 @@ function FadeUp({
 }
 
 export default function Home() {
+  const heroBgBoxRef = useRef<HTMLDivElement>(null);
+  const heroImgRef = useRef<HTMLImageElement>(null);
+  const textColumnRef = useRef<HTMLDivElement>(null);
+  const avatarFrameRef = useRef<HTMLDivElement>(null);
+  const offsetRef = useRef({ x: 0, y: 0 });
+  const sizeRef = useRef<number | null>(null);
+  const [profileOffset, setProfileOffset] = useState({ x: 0, y: 0 });
+  const [avatarSize, setAvatarSize] = useState<number | null>(null);
+
+  useIsomorphicLayoutEffect(() => {
+    const updateAlignment = () => {
+      const imgEl = heroImgRef.current;
+      const avatarEl = avatarFrameRef.current;
+      if (!imgEl || !avatarEl) return;
+
+      if (window.innerWidth < 1024) {
+        if (offsetRef.current.x !== 0 || offsetRef.current.y !== 0) {
+          offsetRef.current = { x: 0, y: 0 };
+          setProfileOffset({ x: 0, y: 0 });
+        }
+        if (sizeRef.current !== null) {
+          sizeRef.current = null;
+          setAvatarSize(null);
+        }
+        return;
+      }
+
+      const imgRect = imgEl.getBoundingClientRect();
+      const avatarRect = avatarEl.getBoundingClientRect();
+      if (imgRect.width === 0 || avatarRect.width === 0) return;
+
+      const natW = imgEl.naturalWidth || heroBg.width;
+      const natH = imgEl.naturalHeight || heroBg.height;
+      const scale = Math.max(imgRect.width / natW, imgRect.height / natH);
+      const renderedW = natW * scale;
+      const renderedH = natH * scale;
+
+      // Fit profile circle just inside the inner HUD ring (~0.342 * renderedH)
+      const nextSize = Math.round(Math.min(420, Math.max(190, 0.305 * renderedH)));
+      if (nextSize !== sizeRef.current) {
+        sizeRef.current = nextSize;
+        setAvatarSize(nextSize);
+      }
+
+      const posParts = getComputedStyle(imgEl).objectPosition.trim().split(/\s+/);
+      const objX = posParts[0] ?? "50%";
+      const objY = posParts[1] ?? "50%";
+
+      const imgLeft = imgRect.left + parseObjectPositionOffset(objX, imgRect.width, renderedW);
+      const imgTop = imgRect.top + parseObjectPositionOffset(objY, imgRect.height, renderedH);
+
+      // Center of the innermost circular HUD ring in hero.jpeg (1202/1584, 325/672)
+      let targetCenterX = imgLeft + 0.7588 * renderedW;
+      let targetCenterY = imgTop + 0.4836 * renderedH;
+
+      // Guard against extreme window aspect ratios pushing the avatar into text or off-edge
+      const halfAvatar = nextSize / 2;
+      const textRight = textColumnRef.current?.getBoundingClientRect().right ?? 0;
+      const minCenterX = textRight + 20 + halfAvatar;
+      const maxCenterX = imgRect.right - 16 - halfAvatar;
+      if (minCenterX <= maxCenterX) {
+        targetCenterX = Math.min(maxCenterX, Math.max(minCenterX, targetCenterX));
+      }
+      const minCenterY = imgRect.top + 16 + halfAvatar;
+      const maxCenterY = imgRect.bottom - 90 - halfAvatar;
+      if (minCenterY <= maxCenterY) {
+        targetCenterY = Math.min(maxCenterY, Math.max(minCenterY, targetCenterY));
+      }
+
+      const baseCenterX = avatarRect.left + avatarRect.width / 2 - offsetRef.current.x;
+      const baseCenterY = avatarRect.top + avatarRect.height / 2 - offsetRef.current.y;
+
+      const nextX = Math.round(targetCenterX - baseCenterX);
+      const nextY = Math.round(targetCenterY - baseCenterY);
+
+      if (nextX !== offsetRef.current.x || nextY !== offsetRef.current.y) {
+        offsetRef.current = { x: nextX, y: nextY };
+        setProfileOffset({ x: nextX, y: nextY });
+      }
+    };
+
+    updateAlignment();
+
+    const observer =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(updateAlignment)
+        : null;
+    if (observer) {
+      if (heroBgBoxRef.current) observer.observe(heroBgBoxRef.current);
+      if (avatarFrameRef.current) observer.observe(avatarFrameRef.current);
+    }
+    window.addEventListener("resize", updateAlignment);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", updateAlignment);
+    };
+  }, []);
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -58,9 +177,30 @@ export default function Home() {
   return (
     <>
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center overflow-hidden bg-[#27322a] pt-24 pb-16 lg:py-0">
+      <section className="relative min-h-[calc(100svh-4rem)] lg:min-h-[min(100vh,85vw)] flex items-center overflow-hidden bg-[#27322a] pt-8 pb-12 sm:pt-12 sm:pb-16 lg:py-0">
+        {/* Hero Background Photo & Scrim */}
+        <div
+          ref={heroBgBoxRef}
+          className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+          aria-hidden="true"
+        >
+          <Image
+            ref={heroImgRef}
+            src={heroBg}
+            alt=""
+            fill
+            sizes="100vw"
+            preload
+            placeholder="blur"
+            className="object-cover object-[81%_50%] md:object-[85%_50%] lg:object-[66%_50%] xl:object-[64%_50%] min-[1700px]:object-[74%_50%] opacity-55"
+          />
+          <div className="lg:hidden absolute inset-0 bg-gradient-to-b from-[#27322a]/45 via-[#27322a]/60 to-[#27322a]/85" />
+          <div className="hidden lg:block absolute inset-0 bg-gradient-to-r from-[#27322a]/70 via-[#27322a]/35 to-[#27322a]/10" />
+          <div className="hidden lg:block absolute inset-0 bg-gradient-to-b from-[#27322a]/25 via-transparent to-[#27322a]/55" />
+        </div>
+
         {/* Animated Ambient Glows */}
-        <div className="absolute inset-0 -z-10 overflow-hidden">
+        <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
           <motion.div
             className="absolute top-20 left-10 w-96 h-96 bg-[#d9fea4] rounded-full mix-blend-screen filter blur-[140px] opacity-[0.10]"
             animate={{
@@ -81,10 +221,11 @@ export default function Home() {
           />
         </div>
 
-        <Container>
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-12 py-12">
+        <Container className="relative z-10 w-full">
+          <div className="flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-12 py-6 sm:py-8 lg:py-12">
             {/* Left: Text Content */}
             <motion.div
+              ref={textColumnRef}
               variants={containerVariants}
               initial="hidden"
               animate="visible"
@@ -93,7 +234,7 @@ export default function Home() {
               {/* Mobile profile */}
               <motion.div variants={itemVariants} className="flex justify-center mb-6 lg:hidden">
                 <motion.div
-                  className="relative w-32 h-32 rounded-full overflow-hidden ring-4 ring-[#d9fea4]/60 ring-offset-4 ring-offset-[#27322a] shadow-2xl shadow-[#d9fea4]/25"
+                  className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden ring-4 ring-[#d9fea4]/60 ring-offset-4 ring-offset-[#27322a] shadow-2xl shadow-[#d9fea4]/25"
                   animate={{ y: [0, -8, 0] }}
                   transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
                 >
@@ -104,7 +245,7 @@ export default function Home() {
               {/* Badge */}
               <motion.div variants={itemVariants} className="mb-4 text-center lg:text-left">
                 <motion.span
-                  className="inline-block rounded-full bg-[#3a473e] px-3.5 py-1 text-xs font-mono font-bold uppercase tracking-widest text-[#d9fea4] border border-[#4d5e52]"
+                  className="inline-block rounded-full bg-[#3a473e] px-3 py-1 sm:px-3.5 text-[10px] sm:text-xs font-mono font-bold uppercase tracking-wider sm:tracking-widest text-[#d9fea4] border border-[#4d5e52] leading-relaxed"
                   whileHover={{ scale: 1.04, boxShadow: "0 0 20px rgba(217,254,164,0.2)" }}
                   transition={{ type: "spring", stiffness: 400 }}
                 >
@@ -165,21 +306,38 @@ export default function Home() {
             </motion.div>
 
             {/* Right: Desktop Profile */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.85, y: 30 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              className="hidden lg:flex flex-col items-center justify-center w-full lg:w-[32%] self-start lg:pt-2 gap-6"
+            <div
+              style={{
+                transform: `translate3d(${profileOffset.x}px, ${profileOffset.y}px, 0)`,
+              }}
+              className="hidden lg:flex flex-col items-center justify-center w-full lg:w-[32%] lg:pt-14 gap-6"
             >
-              <motion.div
-                animate={{ y: [0, -10, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="relative w-64 h-64 lg:w-72 lg:h-72 rounded-full p-2 bg-gradient-to-tr from-[#d9fea4] via-[#d9fea4]/40 to-transparent shadow-2xl shadow-[#d9fea4]/20"
+              <div
+                ref={avatarFrameRef}
+                style={
+                  avatarSize !== null
+                    ? { width: `${avatarSize}px`, height: `${avatarSize}px` }
+                    : undefined
+                }
+                className="relative w-64 h-64 lg:w-72 lg:h-72"
               >
-                <div className="relative w-full h-full rounded-full overflow-hidden ring-4 ring-[#27322a]">
-                  <Image src={dp} alt="Nouman A Khan" fill className="object-cover object-top" priority />
-                </div>
-              </motion.div>
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.85, y: 30 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  className="w-full h-full"
+                >
+                  <motion.div
+                    animate={{ y: [-3, 3, -3] }}
+                    transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                    className="relative w-full h-full rounded-full p-2 bg-gradient-to-tr from-[#d9fea4] via-[#d9fea4]/40 to-transparent shadow-2xl shadow-[#d9fea4]/20"
+                  >
+                    <div className="relative w-full h-full rounded-full overflow-hidden ring-4 ring-[#27322a]">
+                      <Image src={dp} alt="Nouman A Khan" fill className="object-cover object-top" priority />
+                    </div>
+                  </motion.div>
+                </motion.div>
+              </div>
 
               {/* Social Icons */}
               <div className="flex gap-4 justify-center">
@@ -225,7 +383,7 @@ export default function Home() {
                   </motion.a>
                 ))}
               </div>
-            </motion.div>
+            </div>
           </div>
         </Container>
       </section>
