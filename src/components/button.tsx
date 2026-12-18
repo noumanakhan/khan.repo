@@ -16,11 +16,11 @@ const baseClass =
 
 const variantClasses = {
   primary:
-    "bg-[#d9fea4] text-[#27322a] border border-[#c6f584] shadow-md shadow-[#d9fea4]/25",
+    "bg-[#c6a568] text-[#0e0f12] border border-[#d8bd83] shadow-md shadow-[#c6a568]/25",
   secondary:
-    "bg-[#27322a] text-white border border-[#27322a]",
+    "bg-[#0e0f12] text-white border border-[#0e0f12]",
   outline:
-    "border border-[#27322a] text-[#27322a]",
+    "border border-[#0e0f12] text-[#0e0f12]",
 };
 
 const sizeClasses = {
@@ -75,11 +75,11 @@ export function Button({
         variantClasses[variant ?? "primary"],
         sizeClasses[size ?? "md"],
         variant === "primary" &&
-          "hover:bg-[#c6f584] hover:shadow-lg hover:shadow-[#d9fea4]/45",
+          "hover:bg-[#d8bd83] hover:shadow-lg hover:shadow-[#c6a568]/45",
         variant === "secondary" &&
-          "hover:bg-[#1e2620]",
+          "hover:bg-[#28292d]",
         variant === "outline" &&
-          "hover:bg-[#d9fea4]/30",
+          "hover:bg-[#c6a568]/30",
         className
       )}
       {...(props as React.ComponentProps<typeof motion.button>)}
@@ -150,11 +150,11 @@ export function LinkButton({
           variantClasses[variant ?? "primary"],
           sizeClasses[size ?? "md"],
           variant === "primary" &&
-            "hover:bg-[#c6f584] hover:shadow-lg hover:shadow-[#d9fea4]/45",
+            "hover:bg-[#d8bd83] hover:shadow-lg hover:shadow-[#c6a568]/45",
           variant === "secondary" &&
-            "hover:bg-[#1e2620]",
+            "hover:bg-[#28292d]",
           variant === "outline" &&
-            "hover:bg-[#d9fea4]/30",
+            "hover:bg-[#c6a568]/30",
           className
         )}
         {...props}

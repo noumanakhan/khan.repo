@@ -29,14 +29,14 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   if (!project) notFound();
 
   return (
-    <div className="min-h-screen bg-[#f4f6f4] text-[#090b09]">
+    <div className="min-h-screen bg-[#fafaf7] text-[#16171b]">
       {/* Hero Header */}
-      <section className="pt-28 pb-12 bg-[#27322a] border-b border-[#3a473e] text-white">
+      <section className="pt-28 pb-12 bg-[#0e0f12] border-b border-[#24252a] text-white">
         <Container>
           <div className="mx-auto max-w-4xl">
             <Link
               href="/work"
-              className="group mb-8 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-slate-300 hover:text-[#d9fea4] transition-colors"
+              className="group mb-8 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-slate-300 hover:text-[#c6a568] transition-colors"
             >
               <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
               Back to work
@@ -44,17 +44,17 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
             <div className="flex flex-col gap-3">
               <div className="flex items-center gap-3">
-                <span className="rounded bg-[#3a473e] px-2.5 py-0.5 font-mono text-xs font-bold text-[#d9fea4] border border-[#4d5e52]">
+                <span className="rounded bg-[#24252a] px-2.5 py-0.5 font-mono text-xs font-bold text-[#c6a568] border border-[#3a3b3d]">
                   {project.index}
                 </span>
-                <span className="font-mono text-xs text-[#a0ada3] uppercase tracking-wider">
+                <span className="font-mono text-xs text-[#a8a296] uppercase tracking-wider">
                   Case Study
                 </span>
               </div>
               <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl">
                 {project.fullTitle}
               </h1>
-              <p className="max-w-2xl text-lg text-[#c5cec7] leading-relaxed">
+              <p className="max-w-2xl text-lg text-[#a8a296] leading-relaxed">
                 {project.tagline}
               </p>
             </div>
@@ -64,8 +64,8 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 href={project.demoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#d9fea4] hover:bg-[#c6f584] px-6 py-3
-                           text-sm font-bold text-[#27322a] border border-[#c6f584] shadow-md shadow-[#d9fea4]/25 transition-all w-fit cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#c6a568] hover:bg-[#d8bd83] px-6 py-3
+                           text-sm font-bold text-[#0e0f12] border border-[#d8bd83] shadow-md shadow-[#c6a568]/25 transition-all w-fit cursor-pointer"
               >
                 <span>Live Demo</span>
                 <ExternalLink className="h-4 w-4" />
@@ -73,7 +73,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
               {/* Demo Credentials */}
               {project.credentials && (
-                <div className="flex flex-wrap gap-x-5 gap-y-1 font-mono text-xs text-[#a0ada3]">
+                <div className="flex flex-wrap gap-x-5 gap-y-1 font-mono text-xs text-[#a8a296]">
                   {project.credentials.login && (
                     <span>
                       <span>login :</span>{" "}
@@ -105,10 +105,10 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             </div>
 
             {/* Tech Stack — placed above About the Project */}
-            <section className="mt-14 space-y-4 rounded-2xl border border-[#e2e6e2] bg-white p-6 md:p-8 shadow-xs">
-              <div className="flex items-center gap-2 border-b border-[#e2e6e2] pb-3">
-                <Code className="h-4 w-4 text-[#27322a]" />
-                <h2 className="font-mono text-xs uppercase tracking-widest text-[#090b09] font-bold">
+            <section className="mt-14 space-y-4 rounded-2xl border border-[#e6e4de] bg-white p-6 md:p-8 shadow-xs">
+              <div className="flex items-center gap-2 border-b border-[#e6e4de] pb-3">
+                <Code className="h-4 w-4 text-[#0e0f12]" />
+                <h2 className="font-mono text-xs uppercase tracking-widest text-[#16171b] font-bold">
                   Technologies &amp; Stack
                 </h2>
               </div>
@@ -116,7 +116,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 {project.techStack.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-lg border border-[#e2e6e2] bg-[#f4f6f4] px-3 py-1.5 font-mono text-xs font-medium text-slate-800"
+                    className="rounded-lg border border-[#e6e4de] bg-[#fafaf7] px-3 py-1.5 font-mono text-xs font-medium text-slate-800"
                   >
                     {tech}
                   </span>
@@ -125,10 +125,10 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             </section>
 
             {/* Project Details / Description — below Tech Stack */}
-            <section className="mt-8 space-y-4 rounded-2xl border border-[#e2e6e2] bg-white p-6 md:p-8 shadow-xs">
-              <div className="flex items-center gap-2 border-b border-[#e2e6e2] pb-3">
-                <Layers className="h-4 w-4 text-[#27322a]" />
-                <h2 className="font-mono text-xs uppercase tracking-widest text-[#090b09] font-bold">
+            <section className="mt-8 space-y-4 rounded-2xl border border-[#e6e4de] bg-white p-6 md:p-8 shadow-xs">
+              <div className="flex items-center gap-2 border-b border-[#e6e4de] pb-3">
+                <Layers className="h-4 w-4 text-[#0e0f12]" />
+                <h2 className="font-mono text-xs uppercase tracking-widest text-[#16171b] font-bold">
                   About the Project
                 </h2>
               </div>
@@ -141,11 +141,11 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                     const bullets = lines.slice(1);
                     return (
                       <div key={i} className="pt-2">
-                        <p className="font-semibold text-[#090b09] mb-2">{heading}</p>
+                        <p className="font-semibold text-[#16171b] mb-2">{heading}</p>
                         <ul className="space-y-1.5 pl-1">
                           {bullets.map((bullet, j) => (
-                            <li key={j} className="flex items-start gap-2 text-[#525854] text-sm leading-relaxed">
-                              <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#27322a]" />
+                            <li key={j} className="flex items-start gap-2 text-[#63615c] text-sm leading-relaxed">
+                              <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#0e0f12]" />
                               <span>{bullet.replace(/^•\s*/, "")}</span>
                             </li>
                           ))}
@@ -154,7 +154,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                     );
                   }
                   return (
-                    <p key={i} className="leading-relaxed text-[#525854] text-base">
+                    <p key={i} className="leading-relaxed text-[#63615c] text-base">
                       {paragraph}
                     </p>
                   );

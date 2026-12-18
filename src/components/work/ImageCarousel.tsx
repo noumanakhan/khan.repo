@@ -37,7 +37,7 @@ export default function ImageCarousel({
   return (
     <div
       className={`group relative w-full overflow-hidden rounded-xl
-                  bg-[#f2f4f2] border border-[#e0e5e0] ${aspect}`}
+                  bg-[#f3f2ed] border border-[#e6e4de] ${aspect}`}
     >
       <AnimatePresence custom={direction} initial={false} mode="popLayout">
         <motion.div
@@ -62,8 +62,8 @@ export default function ImageCarousel({
             />
           ) : (
             <div className="flex h-full w-full flex-col items-center justify-center
-                            bg-gradient-to-br from-[#f8f9f9] via-[#f2f4f2] to-slate-200 p-4 text-center">
-              <ImageIcon className="mb-2 h-8 w-8 text-[#27322a]/40" />
+                            bg-gradient-to-br from-[#fafaf7] via-[#f3f2ed] to-slate-200 p-4 text-center">
+              <ImageIcon className="mb-2 h-8 w-8 text-[#0e0f12]/40" />
               <span className="font-mono text-xs text-slate-700 font-medium">{alt}</span>
               <span className="mt-1 font-mono text-[10px] text-slate-500">
                 Screenshot {index + 1} of {images.length}
@@ -83,7 +83,7 @@ export default function ImageCarousel({
             className="absolute left-2 top-1/2 z-20 flex h-7 w-7 -translate-y-1/2 items-center justify-center
                        rounded-full bg-white/90 text-slate-700 shadow-md backdrop-blur-md
                        opacity-0 group-hover:opacity-100 transition-all duration-200
-                       hover:bg-[#d9fea4] hover:text-[#27322a] hover:scale-110"
+                       hover:bg-[#c6a568] hover:text-[#0e0f12] hover:scale-110"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
@@ -96,7 +96,7 @@ export default function ImageCarousel({
             className="absolute right-2 top-1/2 z-20 flex h-7 w-7 -translate-y-1/2 items-center justify-center
                        rounded-full bg-white/90 text-slate-700 shadow-md backdrop-blur-md
                        opacity-0 group-hover:opacity-100 transition-all duration-200
-                       hover:bg-[#d9fea4] hover:text-[#27322a] hover:scale-110"
+                       hover:bg-[#c6a568] hover:text-[#0e0f12] hover:scale-110"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
@@ -111,7 +111,7 @@ export default function ImageCarousel({
                 onClick={(e) => { e.preventDefault(); e.stopPropagation(); goTo(i); }}
                 className={`rounded-full transition-all duration-300 ${
                   i === index
-                    ? "w-5 h-1.5 bg-[#27322a]"
+                    ? "w-5 h-1.5 bg-[#0e0f12]"
                     : "w-1.5 h-1.5 bg-slate-400/40 hover:bg-slate-600"
                 }`}
               />

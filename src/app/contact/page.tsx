@@ -4,7 +4,6 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { Container } from "@/components/container";
 import { Mail, Phone, MapPin, ArrowUpRight } from "lucide-react";
-import { LinkButton } from "@/components/button";
 
 function FadeUp({
   children,
@@ -46,8 +45,8 @@ const contactDetails = [
   {
     icon: Mail,
     label: "Email",
-    value: "noumananjumkhan@gmail.com",
-    href: "mailto:noumananjumkhan@gmail.com",
+    value: "hello.noumann@gmail.com",
+    href: "mailto:hello.noumann@gmail.com",
     description: "Drop me a line anytime",
   },
   {
@@ -73,12 +72,12 @@ const socials = [
 
 export default function Contact() {
   return (
-    <div className="min-h-screen bg-[#f4f6f4] text-[#090b09]">
+    <div className="min-h-screen bg-[#fafaf7] text-[#16171b]">
       {/* Hero Section */}
-      <section className="pt-28 pb-16 bg-[#27322a] border-b border-[#3a473e] text-white overflow-hidden relative">
+      <section className="pt-28 pb-16 bg-[#0e0f12] border-b border-[#24252a] text-white overflow-hidden relative">
         {/* Ambient glow */}
         <motion.div
-          className="absolute top-0 right-1/3 w-80 h-80 bg-[#d9fea4] rounded-full mix-blend-screen filter blur-[120px] opacity-[0.08] pointer-events-none"
+          className="absolute top-0 right-1/3 w-80 h-80 bg-[#c6a568] rounded-full mix-blend-screen filter blur-[120px] opacity-[0.08] pointer-events-none"
           animate={{ scale: [1, 1.15, 1] }}
           transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
         />
@@ -90,23 +89,23 @@ export default function Contact() {
             className="max-w-2xl relative z-10"
           >
             <motion.span
-              className="inline-block rounded-full bg-[#3a473e] px-3.5 py-1 text-xs font-mono font-bold uppercase tracking-widest text-[#d9fea4] border border-[#4d5e52] mb-4"
+              className="inline-block rounded-full bg-[#24252a] px-3.5 py-1 text-xs font-mono font-bold uppercase tracking-widest text-[#c6a568] border border-[#3a3b3d] mb-4"
               whileHover={{ scale: 1.04 }}
               transition={{ type: "spring", stiffness: 400 }}
             >
               Contact &amp; Inquiry
             </motion.span>
             <h1 className="text-4xl sm:text-5xl font-extrabold mb-6 leading-tight text-white tracking-tight">
-              Let's Build Something{" "}
+              Let&apos;s Build Something{" "}
               <motion.span
-                className="text-[#d9fea4] inline-block"
+                className="text-[#c6a568] inline-block"
                 animate={{ opacity: [0.85, 1, 0.85] }}
                 transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
               >
                 Great Together
               </motion.span>
             </h1>
-            <p className="text-lg text-[#c5cec7] leading-relaxed">
+            <p className="text-lg text-[#a8a296] leading-relaxed">
               Whether you have a project in mind, a question, or just want to
               connect — my inbox is always open. I typically respond within 24 hours.
             </p>
@@ -121,8 +120,8 @@ export default function Contact() {
 
             {/* Left — Contact Details */}
             <FadeUp>
-              <h2 className="text-2xl font-bold mb-2 text-[#090b09]">Get in Touch</h2>
-              <p className="text-[#525854] mb-10">
+              <h2 className="text-2xl font-bold mb-2 text-[#16171b]">Get in Touch</h2>
+              <p className="text-[#63615c] mb-10">
                 Reach out through any of the channels below.
               </p>
 
@@ -137,25 +136,25 @@ export default function Contact() {
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.45, delay: i * 0.1, ease: "easeOut" }}
-                      whileHover={{ y: -3, scale: 1.015, boxShadow: "0 12px 32px rgba(217,254,164,0.15)" }}
+                      whileHover={{ y: -3, scale: 1.015, boxShadow: "0 12px 32px rgba(198,165,104,0.15)" }}
                       whileTap={{ scale: 0.98 }}
-                      className="group flex items-center gap-5 p-5 rounded-2xl bg-white border border-[#e2e6e2] hover:border-[#27322a]/40 hover:bg-white shadow-xs transition-colors duration-200"
+                      className="group flex items-center gap-5 p-5 rounded-2xl bg-white border border-[#e6e4de] hover:border-[#0e0f12]/40 hover:bg-white shadow-xs transition-colors duration-200"
                     >
                       <motion.div
-                        className="shrink-0 w-12 h-12 rounded-xl bg-[#d9fea4]/40 border border-[#c6f584]/60 flex items-center justify-center group-hover:bg-[#d9fea4] transition-colors"
+                        className="shrink-0 w-12 h-12 rounded-xl bg-[#c6a568]/40 border border-[#d8bd83]/60 flex items-center justify-center group-hover:bg-[#c6a568] transition-colors"
                         whileHover={{ rotate: 5, scale: 1.1 }}
                         transition={{ type: "spring", stiffness: 400, damping: 15 }}
                       >
-                        <Icon className="w-5 h-5 text-[#27322a] group-hover:text-[#27322a] transition-colors" />
+                        <Icon className="w-5 h-5 text-[#0e0f12] group-hover:text-[#0e0f12] transition-colors" />
                       </motion.div>
                       <div className="flex-1 min-w-0">
                         <p className="text-xs font-mono font-bold uppercase tracking-wider text-slate-500 mb-0.5">
                           {item.label}
                         </p>
-                        <p className="font-semibold text-[#090b09] truncate group-hover:text-[#27322a] transition-colors">
+                        <p className="font-semibold text-[#16171b] truncate group-hover:text-[#0e0f12] transition-colors">
                           {item.value}
                         </p>
-                        <p className="text-xs text-[#525854] mt-0.5">
+                        <p className="text-xs text-[#63615c] mt-0.5">
                           {item.description}
                         </p>
                       </div>
@@ -163,7 +162,7 @@ export default function Contact() {
                         whileHover={{ x: 2, y: -2 }}
                         transition={{ type: "spring", stiffness: 400 }}
                       >
-                        <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-[#27322a] transition-colors shrink-0" />
+                        <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-[#0e0f12] transition-colors shrink-0" />
                       </motion.div>
                     </motion.a>
                   );
@@ -171,7 +170,7 @@ export default function Contact() {
               </div>
 
               {/* Socials */}
-              <div className="mt-12 pt-10 border-t border-[#e2e6e2]">
+              <div className="mt-12 pt-10 border-t border-[#e6e4de]">
                 <p className="text-xs font-mono font-bold uppercase tracking-wider text-slate-500 mb-5">
                   Find me on
                 </p>
@@ -191,7 +190,7 @@ export default function Contact() {
                         transition={{ delay: i * 0.1, type: "spring", stiffness: 300, damping: 18 }}
                         whileHover={{ scale: 1.15, y: -3 }}
                         whileTap={{ scale: 0.9 }}
-                        className="w-11 h-11 rounded-xl bg-white border border-[#e2e6e2] flex items-center justify-center text-slate-700 hover:border-[#27322a] hover:text-[#27322a] hover:bg-[#d9fea4]/30 shadow-xs transition-colors duration-200"
+                        className="w-11 h-11 rounded-xl bg-white border border-[#e6e4de] flex items-center justify-center text-slate-700 hover:border-[#0e0f12] hover:text-[#0e0f12] hover:bg-[#c6a568]/30 shadow-xs transition-colors duration-200"
                       >
                         <Icon className="w-4 h-4" />
                       </motion.a>
@@ -205,37 +204,37 @@ export default function Contact() {
             <FadeUp delay={0.15} className="space-y-6">
               {/* Availability Status */}
               <motion.div
-                whileHover={{ y: -4, boxShadow: "0 16px 40px rgba(39,50,42,0.10)" }}
+                whileHover={{ y: -4, boxShadow: "0 16px 40px rgba(14,15,18,0.10)" }}
                 transition={{ type: "spring", stiffness: 200, damping: 20 }}
-                className="p-6 rounded-2xl bg-white border border-[#e2e6e2] shadow-xs"
+                className="p-6 rounded-2xl bg-white border border-[#e6e4de] shadow-xs"
               >
                 <div className="flex items-center gap-3 mb-4">
                   <span className="relative flex h-3 w-3">
                     <motion.span
-                      className="absolute inline-flex h-full w-full rounded-full bg-[#27322a] opacity-75"
+                      className="absolute inline-flex h-full w-full rounded-full bg-[#0e0f12] opacity-75"
                       animate={{ scale: [1, 2, 1], opacity: [0.75, 0, 0.75] }}
                       transition={{ duration: 1.8, repeat: Infinity, ease: "easeOut" }}
                     />
-                    <span className="relative inline-flex rounded-full h-3 w-3 bg-[#27322a]" />
+                    <span className="relative inline-flex rounded-full h-3 w-3 bg-[#0e0f12]" />
                   </span>
-                  <span className="text-sm font-bold text-[#27322a] font-mono">
+                  <span className="text-sm font-bold text-[#0e0f12] font-mono">
                     Available for new projects &amp; roles
                   </span>
                 </div>
-                <p className="text-[#525854] text-sm leading-relaxed">
-                  I'm currently open to freelance work, full-time roles, and
+                <p className="text-[#63615c] text-sm leading-relaxed">
+                  I&apos;m currently open to freelance work, full-time roles, and
                   consulting engagements. If you have a project that needs
-                  expertise in full-stack architecture — let's talk.
+                  expertise in full-stack architecture — let&apos;s talk.
                 </p>
               </motion.div>
 
               {/* What I Can Help With */}
               <motion.div
-                whileHover={{ y: -4, boxShadow: "0 16px 40px rgba(39,50,42,0.10)" }}
+                whileHover={{ y: -4, boxShadow: "0 16px 40px rgba(14,15,18,0.10)" }}
                 transition={{ type: "spring", stiffness: 200, damping: 20 }}
-                className="p-6 rounded-2xl bg-white border border-[#e2e6e2] shadow-xs"
+                className="p-6 rounded-2xl bg-white border border-[#e6e4de] shadow-xs"
               >
-                <h3 className="font-bold text-[#090b09] mb-5 text-lg">
+                <h3 className="font-bold text-[#16171b] mb-5 text-lg">
                   What I can help with
                 </h3>
                 <ul className="space-y-3">
@@ -249,7 +248,7 @@ export default function Contact() {
                   ].map((item, i) => (
                     <motion.li
                       key={i}
-                      className="flex items-start gap-3 text-sm text-[#525854]"
+                      className="flex items-start gap-3 text-sm text-[#63615c]"
                       initial={{ opacity: 0, x: -12 }}
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true }}
@@ -257,7 +256,7 @@ export default function Contact() {
                       whileHover={{ x: 3 }}
                     >
                       <motion.span
-                        className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#27322a] shrink-0"
+                        className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#0e0f12] shrink-0"
                         whileHover={{ scale: 2 }}
                         transition={{ type: "spring", stiffness: 400 }}
                       />

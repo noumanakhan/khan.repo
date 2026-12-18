@@ -9,19 +9,28 @@ import { motion, AnimatePresence } from "framer-motion";
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState("#home");
   const pathname = usePathname();
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 16);
+    const handleHashChange = () => setActiveSection(window.location.hash || "#home");
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("hashchange", handleHashChange);
+    window.addEventListener("popstate", handleHashChange);
+    handleHashChange();
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("hashchange", handleHashChange);
+      window.removeEventListener("popstate", handleHashChange);
+    };
   }, []);
 
   const navItems = [
-    { label: "Home", href: "/" },
-    { label: "Work", href: "/work" },
-    { label: "Services", href: "/services" },
-    { label: "Contact", href: "/contact" },
+    { label: "Home", href: "/#home" },
+    { label: "Work", href: "/#work" },
+    { label: "Services", href: "/#services" },
+    { label: "Contact", href: "/#contact" },
   ];
 
   return (
@@ -33,9 +42,9 @@ export function Navigation() {
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           style={{ maxWidth: "80rem" }} /* 80rem = max-w-7xl */
-          className={`pointer-events-auto w-full flex items-center justify-between px-6 py-2.5 rounded-full border transition-all duration-300 ${scrolled
-              ? "bg-[#27322a]/98 backdrop-blur-2xl shadow-2xl shadow-black/25 border-[#4d5e52]/80"
-              : "bg-[#27322a]/92 backdrop-blur-xl shadow-lg shadow-black/15 border-[#3a473e]/70"
+          className={`pointer-events-auto w-full flex items-center justify-between px-6 py-5 rounded-full border transition-all duration-300 ${scrolled
+              ? "bg-[#e6e4de]/78 backdrop-blur-2xl shadow-lg shadow-black/10 border-[#e6e4de]/70"
+              : "bg-[#e6e4de]/70 backdrop-blur-2xl shadow-md shadow-black/10 border-[#e6e4de]/70"
             }`}
         >
           {/* LEFT: Logo */}
@@ -43,9 +52,9 @@ export function Navigation() {
             whileHover={{ scale: 1.03 }}
             transition={{ type: "spring", stiffness: 400, damping: 20 }}
           >
-            <Link href="/" className="flex items-center shrink-0">
-              <span className="text-white font-extrabold text-base tracking-tight whitespace-nowrap">
-                Nouman A<span className="text-[#d9fea4]">.</span> Khan
+            <Link href="/#home" className="flex items-center shrink-0">
+              <span className="text-[#16171b] font-extrabold text-base tracking-tight whitespace-nowrap">
+                Nouman A<span className="text-[#c6a568]">.</span> Khan
               </span>
             </Link>
           </motion.div>
@@ -53,7 +62,7 @@ export function Navigation() {
           {/* CENTER: Nav links */}
           <div className="hidden md:flex items-center gap-1 absolute left-1/2 -translate-x-1/2">
             {navItems.map((item, i) => {
-              const isActive = pathname === item.href;
+              const isActive = pathname === "/" && activeSection === item.href.slice(1);
               return (
                 <motion.div
                   key={item.href}
@@ -63,15 +72,16 @@ export function Navigation() {
                 >
                   <Link
                     href={item.href}
-                    className={`relative px-4 py-1.5 rounded-full text-sm font-medium transition-colors duration-200 ${isActive
-                        ? "text-white font-bold"
-                        : "text-slate-300 hover:text-white"
+                    className={`relative px-4 py-2 rounded-full text-sm font-medium transition-colors duration-200 hover:bg-[#f3f2ed] ${isActive
+                      ? "text-[#16171b] font-bold"
+                      : "text-[#63615c] hover:text-[#16171b]"
                       }`}
+                    onClick={() => setActiveSection(item.href.slice(1))}
                   >
                     {isActive && (
                       <motion.span
                         layoutId="nav-active-pill"
-                        className="absolute inset-0 rounded-full bg-[#3a473e]"
+                        className="absolute inset-0 rounded-full bg-[#f3f2ed]"
                         transition={{ type: "spring", stiffness: 350, damping: 30 }}
                       />
                     )}
@@ -97,7 +107,7 @@ export function Navigation() {
                 href="https://cal.com/noumanakhan/20min"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-5 py-1.5 text-sm font-bold text-[#27322a] bg-[#d9fea4] hover:bg-[#c6f584] rounded-full transition-colors shadow-sm hover:shadow-md hover:shadow-[#d9fea4]/40 border border-[#c6f584]/60 whitespace-nowrap cursor-pointer"
+                className="px-5 py-1.5 text-sm font-bold text-[#0e0f12] bg-[#c6a568] hover:bg-[#d8bd83] rounded-full transition-colors shadow-sm hover:shadow-md hover:shadow-[#c6a568]/40 border border-[#d8bd83]/60 whitespace-nowrap cursor-pointer"
               >
                 Book a Call
               </a>
@@ -107,7 +117,7 @@ export function Navigation() {
             <motion.button
               whileHover={{ scale: 1.08 }}
               whileTap={{ scale: 0.9 }}
-              className="md:hidden p-1.5 rounded-full text-slate-200 hover:text-white hover:bg-[#3a473e] transition-colors"
+              className="md:hidden p-1.5 rounded-full text-[#16171b] hover:text-[#16171b] hover:bg-[#f3f2ed] transition-colors"
               onClick={() => setIsOpen(!isOpen)}
               aria-label="Toggle menu"
             >
@@ -149,10 +159,10 @@ export function Navigation() {
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             className="fixed top-[4.5rem] left-4 right-4 z-40 md:hidden"
           >
-            <div className="rounded-2xl bg-[#27322a]/98 backdrop-blur-2xl border border-[#3a473e] shadow-2xl shadow-black/30 overflow-hidden">
+            <div className="rounded-2xl bg-[#e6e4de]/82 backdrop-blur-2xl border border-[#e6e4de]/70 shadow-xl shadow-black/10 overflow-hidden">
               <div className="flex flex-col p-3 gap-1">
                 {navItems.map((item, i) => {
-                  const isActive = pathname === item.href;
+                  const isActive = pathname === "/" && activeSection === item.href.slice(1);
                   return (
                     <motion.div
                       key={item.href}
@@ -163,17 +173,20 @@ export function Navigation() {
                       <Link
                         href={item.href}
                         className={`block w-full text-center py-2.5 px-4 rounded-xl text-sm font-medium transition-colors ${isActive
-                            ? "text-white font-bold bg-[#3a473e]"
-                            : "text-slate-200 hover:bg-[#3a473e]/60 hover:text-white"
+                          ? "text-[#16171b] font-bold bg-[#f3f2ed]"
+                          : "text-[#63615c] hover:bg-[#f3f2ed] hover:text-[#16171b]"
                           }`}
-                        onClick={() => setIsOpen(false)}
+                          onClick={() => {
+                            setActiveSection(item.href.slice(1));
+                            setIsOpen(false);
+                          }}
                       >
                         {item.label}
                       </Link>
                     </motion.div>
                   );
                 })}
-                <div className="mt-1 pt-1 border-t border-[#3a473e]">
+                <div className="mt-1 pt-1 border-t border-[#e6e4de]">
                   <motion.div
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -183,7 +196,7 @@ export function Navigation() {
                       href="https://cal.com/noumanakhan/20min"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="block w-full mt-2 py-2.5 text-center rounded-full text-sm font-bold text-[#27322a] bg-[#d9fea4] hover:bg-[#c6f584] transition-colors shadow-md"
+                      className="block w-full mt-2 py-2.5 text-center rounded-full text-sm font-bold text-[#0e0f12] bg-[#c6a568] hover:bg-[#d8bd83] transition-colors shadow-md"
                       onClick={() => setIsOpen(false)}
                     >
                       Book a Call

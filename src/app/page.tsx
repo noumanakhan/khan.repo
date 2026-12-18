@@ -2,33 +2,16 @@
 
 import Link from "next/link";
 import { motion, useInView } from "framer-motion";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import { Container } from "@/components/container";
 import { LinkButton } from "@/components/button";
+import WorkSection from "@/components/work/WorkSection";
+import Services from "./services/page";
+import Contact from "./contact/page";
 import { ChevronDown, Mail } from "lucide-react";
 import Image from "next/image";
 import dp from "./dp.jpeg";
-import heroBg from "../../hero.jpeg";
-
-const useIsomorphicLayoutEffect =
-  typeof window !== "undefined" ? useLayoutEffect : useEffect;
-
-function parseObjectPositionOffset(
-  token: string,
-  containerSize: number,
-  renderedSize: number
-): number {
-  if (token === "left" || token === "top") return 0;
-  if (token === "right" || token === "bottom") return containerSize - renderedSize;
-  if (token === "center") return (containerSize - renderedSize) * 0.5;
-  if (token.endsWith("%")) {
-    return (containerSize - renderedSize) * (parseFloat(token) / 100);
-  }
-  if (token.endsWith("px")) {
-    return parseFloat(token);
-  }
-  return (containerSize - renderedSize) * 0.5;
-}
+import heroBg from "../../hh.jpeg";
 
 // Reusable scroll-reveal wrapper
 function FadeUp({
@@ -56,104 +39,6 @@ function FadeUp({
 }
 
 export default function Home() {
-  const heroBgBoxRef = useRef<HTMLDivElement>(null);
-  const heroImgRef = useRef<HTMLImageElement>(null);
-  const textColumnRef = useRef<HTMLDivElement>(null);
-  const avatarFrameRef = useRef<HTMLDivElement>(null);
-  const offsetRef = useRef({ x: 0, y: 0 });
-  const sizeRef = useRef<number | null>(null);
-  const [profileOffset, setProfileOffset] = useState({ x: 0, y: 0 });
-  const [avatarSize, setAvatarSize] = useState<number | null>(null);
-
-  useIsomorphicLayoutEffect(() => {
-    const updateAlignment = () => {
-      const imgEl = heroImgRef.current;
-      const avatarEl = avatarFrameRef.current;
-      if (!imgEl || !avatarEl) return;
-
-      if (window.innerWidth < 1024) {
-        if (offsetRef.current.x !== 0 || offsetRef.current.y !== 0) {
-          offsetRef.current = { x: 0, y: 0 };
-          setProfileOffset({ x: 0, y: 0 });
-        }
-        if (sizeRef.current !== null) {
-          sizeRef.current = null;
-          setAvatarSize(null);
-        }
-        return;
-      }
-
-      const imgRect = imgEl.getBoundingClientRect();
-      const avatarRect = avatarEl.getBoundingClientRect();
-      if (imgRect.width === 0 || avatarRect.width === 0) return;
-
-      const natW = imgEl.naturalWidth || heroBg.width;
-      const natH = imgEl.naturalHeight || heroBg.height;
-      const scale = Math.max(imgRect.width / natW, imgRect.height / natH);
-      const renderedW = natW * scale;
-      const renderedH = natH * scale;
-
-      // Fit profile circle just inside the inner HUD ring (~0.342 * renderedH)
-      const nextSize = Math.round(Math.min(420, Math.max(190, 0.305 * renderedH)));
-      if (nextSize !== sizeRef.current) {
-        sizeRef.current = nextSize;
-        setAvatarSize(nextSize);
-      }
-
-      const posParts = getComputedStyle(imgEl).objectPosition.trim().split(/\s+/);
-      const objX = posParts[0] ?? "50%";
-      const objY = posParts[1] ?? "50%";
-
-      const imgLeft = imgRect.left + parseObjectPositionOffset(objX, imgRect.width, renderedW);
-      const imgTop = imgRect.top + parseObjectPositionOffset(objY, imgRect.height, renderedH);
-
-      // Center of the innermost circular HUD ring in hero.jpeg (1202/1584, 325/672)
-      let targetCenterX = imgLeft + 0.7588 * renderedW;
-      let targetCenterY = imgTop + 0.4836 * renderedH;
-
-      // Guard against extreme window aspect ratios pushing the avatar into text or off-edge
-      const halfAvatar = nextSize / 2;
-      const textRight = textColumnRef.current?.getBoundingClientRect().right ?? 0;
-      const minCenterX = textRight + 20 + halfAvatar;
-      const maxCenterX = imgRect.right - 16 - halfAvatar;
-      if (minCenterX <= maxCenterX) {
-        targetCenterX = Math.min(maxCenterX, Math.max(minCenterX, targetCenterX));
-      }
-      const minCenterY = imgRect.top + 16 + halfAvatar;
-      const maxCenterY = imgRect.bottom - 90 - halfAvatar;
-      if (minCenterY <= maxCenterY) {
-        targetCenterY = Math.min(maxCenterY, Math.max(minCenterY, targetCenterY));
-      }
-
-      const baseCenterX = avatarRect.left + avatarRect.width / 2 - offsetRef.current.x;
-      const baseCenterY = avatarRect.top + avatarRect.height / 2 - offsetRef.current.y;
-
-      const nextX = Math.round(targetCenterX - baseCenterX);
-      const nextY = Math.round(targetCenterY - baseCenterY);
-
-      if (nextX !== offsetRef.current.x || nextY !== offsetRef.current.y) {
-        offsetRef.current = { x: nextX, y: nextY };
-        setProfileOffset({ x: nextX, y: nextY });
-      }
-    };
-
-    updateAlignment();
-
-    const observer =
-      typeof ResizeObserver !== "undefined"
-        ? new ResizeObserver(updateAlignment)
-        : null;
-    if (observer) {
-      if (heroBgBoxRef.current) observer.observe(heroBgBoxRef.current);
-      if (avatarFrameRef.current) observer.observe(avatarFrameRef.current);
-    }
-    window.addEventListener("resize", updateAlignment);
-    return () => {
-      observer?.disconnect();
-      window.removeEventListener("resize", updateAlignment);
-    };
-  }, []);
-
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -174,35 +59,40 @@ export default function Home() {
     },
   };
 
+  const credibilityStats = [
+    { value: "12+", label: "Projects shipped" },
+    { value: "5+", label: "Industries served" },
+    { value: "20+", label: "Technologies used" },
+    { value: "4.9/5", label: "Client review rating" },
+  ];
   return (
     <>
       {/* Hero Section */}
-      <section className="relative min-h-[calc(100svh-4rem)] lg:min-h-[min(100vh,85vw)] flex items-center overflow-hidden bg-[#27322a] pt-8 pb-12 sm:pt-12 sm:pb-16 lg:py-0">
+      <section id="home" className="relative min-h-[calc(100svh-4rem)] lg:min-h-[min(100vh,85vw)] flex items-center overflow-hidden bg-[#0e0f12] pt-8 pb-12 sm:pt-12 sm:pb-16 lg:py-0 scroll-mt-24">
         {/* Hero Background Photo & Scrim */}
         <div
-          ref={heroBgBoxRef}
           className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
           aria-hidden="true"
         >
           <Image
-            ref={heroImgRef}
             src={heroBg}
             alt=""
             fill
             sizes="100vw"
             preload
             placeholder="blur"
-            className="object-cover object-[81%_50%] md:object-[85%_50%] lg:object-[66%_50%] xl:object-[64%_50%] min-[1700px]:object-[74%_50%] opacity-55"
+            className="object-cover object-[81%_50%] md:object-[85%_50%] lg:object-[66%_50%] xl:object-[64%_50%] min-[1700px]:object-[74%_50%] opacity-30"
           />
-          <div className="lg:hidden absolute inset-0 bg-gradient-to-b from-[#27322a]/45 via-[#27322a]/60 to-[#27322a]/85" />
-          <div className="hidden lg:block absolute inset-0 bg-gradient-to-r from-[#27322a]/70 via-[#27322a]/35 to-[#27322a]/10" />
-          <div className="hidden lg:block absolute inset-0 bg-gradient-to-b from-[#27322a]/25 via-transparent to-[#27322a]/55" />
+          <div className="lg:hidden absolute inset-0 bg-gradient-to-b from-[#0e0f12]/45 via-[#0e0f12]/60 to-[#0e0f12]/85" />
+          <div className="hidden lg:block absolute inset-0 bg-gradient-to-r from-[#0e0f12]/70 via-[#0e0f12]/35 to-[#0e0f12]/10" />
+          <div className="hidden lg:block absolute inset-0 bg-gradient-to-b from-[#0e0f12]/25 via-transparent to-[#0e0f12]/55" />
+          <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-b from-transparent via-[#fafaf7]/70 to-[#fafaf7] backdrop-blur-sm" />
         </div>
 
         {/* Animated Ambient Glows */}
         <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
           <motion.div
-            className="absolute top-20 left-10 w-96 h-96 bg-[#d9fea4] rounded-full mix-blend-screen filter blur-[140px] opacity-[0.10]"
+            className="absolute top-20 left-10 w-96 h-96 bg-[#c6a568] rounded-full mix-blend-screen filter blur-[140px] opacity-[0.10]"
             animate={{
               x: [0, 30, -20, 0],
               y: [0, -50, 20, 0],
@@ -211,7 +101,7 @@ export default function Home() {
             transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
           />
           <motion.div
-            className="absolute bottom-20 left-1/4 w-96 h-96 bg-[#c6f584] rounded-full mix-blend-screen filter blur-[140px] opacity-[0.07]"
+            className="absolute bottom-20 left-1/4 w-96 h-96 bg-[#d8bd83] rounded-full mix-blend-screen filter blur-[140px] opacity-[0.07]"
             animate={{
               x: [0, -30, 20, 0],
               y: [0, 40, -30, 0],
@@ -225,7 +115,6 @@ export default function Home() {
           <div className="flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-12 py-6 sm:py-8 lg:py-12">
             {/* Left: Text Content */}
             <motion.div
-              ref={textColumnRef}
               variants={containerVariants}
               initial="hidden"
               animate="visible"
@@ -234,7 +123,7 @@ export default function Home() {
               {/* Mobile profile */}
               <motion.div variants={itemVariants} className="flex justify-center mb-6 lg:hidden">
                 <motion.div
-                  className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden ring-4 ring-[#d9fea4]/60 ring-offset-4 ring-offset-[#27322a] shadow-2xl shadow-[#d9fea4]/25"
+                  className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden ring-4 ring-[#c6a568]/60 ring-offset-4 ring-offset-[#0e0f12] shadow-2xl shadow-[#c6a568]/25"
                   animate={{ y: [0, -8, 0] }}
                   transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
                 >
@@ -245,8 +134,8 @@ export default function Home() {
               {/* Badge */}
               <motion.div variants={itemVariants} className="mb-4 text-center lg:text-left">
                 <motion.span
-                  className="inline-block rounded-full bg-[#3a473e] px-3 py-1 sm:px-3.5 text-[10px] sm:text-xs font-mono font-bold uppercase tracking-wider sm:tracking-widest text-[#d9fea4] border border-[#4d5e52] leading-relaxed"
-                  whileHover={{ scale: 1.04, boxShadow: "0 0 20px rgba(217,254,164,0.2)" }}
+                  className="inline-block rounded-full bg-[#24252a] px-3 py-1 sm:px-3.5 text-[10px] sm:text-xs font-mono font-bold uppercase tracking-wider sm:tracking-widest text-[#c6a568] border border-[#3a3b3d] leading-relaxed"
+                  whileHover={{ scale: 1.04, boxShadow: "0 0 20px rgba(198,165,104,0.2)" }}
                   transition={{ type: "spring", stiffness: 400 }}
                 >
                   SOFTWARE ENGINEERING · AI SYSTEMS · PRODUCT DEVELOPMENT
@@ -258,9 +147,9 @@ export default function Home() {
                 variants={itemVariants}
                 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold mb-6 text-white leading-tight text-center lg:text-left tracking-tight"
               >
-                Hi, I'm <br />
+                Hi, I&apos;m <br />
                 <motion.span
-                  className="text-[#d9fea4] inline-block"
+                  className="text-[#c6a568] inline-block"
                   animate={{ opacity: [0.85, 1, 0.85] }}
                   transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
                 >
@@ -271,7 +160,7 @@ export default function Home() {
               {/* Subtitle */}
               <motion.p
                 variants={itemVariants}
-                className="text-lg sm:text-xl text-[#c5cec7] mb-8 leading-relaxed text-center lg:text-left"
+                className="text-lg sm:text-xl text-[#a8a296] mb-8 leading-relaxed text-center lg:text-left"
               >
                 Full Stack AI Engineer focused on building scalable, secure, and high-performance applications. Experienced in end-to-end development, clean architecture, and integrating AI-powered solutions.
               </motion.p>
@@ -279,14 +168,14 @@ export default function Home() {
               {/* Tagline */}
               <motion.p
                 variants={itemVariants}
-                className="text-xl sm:text-2xl font-extrabold text-[#d9fea4] mb-5 text-center lg:text-left tracking-tight"
+                className="text-xl sm:text-2xl font-extrabold text-[#c6a568] mb-5 text-center lg:text-left tracking-tight"
               >
                 Building the systems behind ambitious ideas.
               </motion.p>
 
               {/* CTA */}
               <motion.div variants={itemVariants} className="mb-6 flex justify-center lg:justify-start">
-                <LinkButton href="/services" variant="primary" size="lg">
+                <LinkButton href="/#services" variant="primary" size="lg">
                   All Services
                 </LinkButton>
               </motion.div>
@@ -300,26 +189,17 @@ export default function Home() {
                   animate={{ y: [0, 10, 0] }}
                   transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
                 >
-                  <ChevronDown className="w-6 h-6 text-[#d9fea4]" />
+                  <ChevronDown className="w-6 h-6 text-[#c6a568]" />
                 </motion.div>
               </motion.div>
             </motion.div>
 
             {/* Right: Desktop Profile */}
             <div
-              style={{
-                transform: `translate3d(${profileOffset.x}px, ${profileOffset.y}px, 0)`,
-              }}
-              className="hidden lg:flex flex-col items-center justify-center w-full lg:w-[32%] lg:pt-14 gap-6"
+              className="hidden w-full flex-col items-center justify-start gap-6 lg:flex lg:w-[32%] lg:self-start lg:pt-12"
             >
               <div
-                ref={avatarFrameRef}
-                style={
-                  avatarSize !== null
-                    ? { width: `${avatarSize}px`, height: `${avatarSize}px` }
-                    : undefined
-                }
-                className="relative w-64 h-64 lg:w-72 lg:h-72"
+                className="relative h-64 w-64 xl:h-72 xl:w-72"
               >
                 <motion.div
                   initial={{ opacity: 0, scale: 0.85, y: 30 }}
@@ -330,9 +210,9 @@ export default function Home() {
                   <motion.div
                     animate={{ y: [-3, 3, -3] }}
                     transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                    className="relative w-full h-full rounded-full p-2 bg-gradient-to-tr from-[#d9fea4] via-[#d9fea4]/40 to-transparent shadow-2xl shadow-[#d9fea4]/20"
+                    className="relative w-full h-full rounded-full p-2 bg-gradient-to-tr from-[#c6a568] via-[#c6a568]/40 to-transparent shadow-2xl shadow-[#c6a568]/20"
                   >
-                    <div className="relative w-full h-full rounded-full overflow-hidden ring-4 ring-[#27322a]">
+                    <div className="relative w-full h-full rounded-full overflow-hidden ring-4 ring-[#0e0f12]">
                       <Image src={dp} alt="Nouman A Khan" fill className="object-cover object-top" priority />
                     </div>
                   </motion.div>
@@ -361,7 +241,7 @@ export default function Home() {
                     ),
                   },
                   {
-                    href: "mailto:noumananjumkhan@gmail.com",
+                    href: "mailto:hello.noumann@gmail.com",
                     label: "Email",
                     icon: <Mail className="w-6 h-6" />,
                   },
@@ -375,9 +255,9 @@ export default function Home() {
                     initial={{ opacity: 0, y: 16 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.6 + i * 0.1, duration: 0.5, ease: "easeOut" }}
-                    whileHover={{ scale: 1.15, y: -3, boxShadow: "0 8px 24px rgba(217,254,164,0.25)" }}
+                    whileHover={{ scale: 1.15, y: -3, boxShadow: "0 8px 24px rgba(198,165,104,0.25)" }}
                     whileTap={{ scale: 0.92 }}
-                    className="p-3 rounded-full bg-[#344237] border border-[#445649] text-slate-200 hover:bg-[#d9fea4] hover:text-[#27322a] hover:border-[#d9fea4] transition-colors duration-200 shadow-sm"
+                    className="p-3 rounded-full bg-[#17181b] border border-[#333438] text-slate-200 hover:bg-[#c6a568] hover:text-[#0e0f12] hover:border-[#c6a568] transition-colors duration-200 shadow-sm"
                   >
                     {social.icon}
                   </motion.a>
@@ -385,18 +265,39 @@ export default function Home() {
               </div>
             </div>
           </div>
+
+          <div className="relative mt-4 border-t border-white/15 pb-36 pt-7 sm:mt-8 sm:pb-40 sm:pt-9">
+            <div className="grid grid-cols-2 md:grid-cols-4">
+              {credibilityStats.map((stat, index) => (
+                <div
+                  key={stat.label}
+                  className={`px-4 py-3 text-center md:px-6 ${
+                    index > 0 ? "border-l border-white/10" : ""
+                  }`}
+                >
+                  <p className="text-3xl font-bold text-[#f3efe7] sm:text-4xl">
+                    {stat.value}
+                  </p>
+                  <p className="mt-1 text-xs leading-relaxed text-[#a8a296] sm:text-sm">
+                    {stat.label}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
         </Container>
+
       </section>
 
       {/* 1. Statement Section */}
-      <section className="py-24 bg-white border-t border-[#e2e6e2] overflow-hidden">
+      <section className="py-24 bg-white border-t border-[#e6e4de] overflow-hidden">
         <Container>
           <FadeUp className="text-center max-w-4xl mx-auto">
-            <h2 className="text-4xl md:text-6xl font-extrabold tracking-tight text-[#090b09] leading-tight">
+            <h2 className="text-4xl md:text-6xl font-extrabold tracking-tight text-[#16171b] leading-tight">
               I build things <br />
               <motion.span
-                className="text-[#090b09] bg-[#d9fea4]/40 px-2.5 py-0.5 rounded-lg border border-[#c6f584]/50 inline-block"
-                whileHover={{ scale: 1.03, boxShadow: "0 4px 20px rgba(217,254,164,0.3)" }}
+                className="text-[#16171b] bg-[#c6a568]/40 px-2.5 py-0.5 rounded-lg border border-[#d8bd83]/50 inline-block"
+                whileHover={{ scale: 1.03, boxShadow: "0 4px 20px rgba(198,165,104,0.3)" }}
                 transition={{ type: "spring", stiffness: 300 }}
               >
                 founders actually
@@ -409,21 +310,21 @@ export default function Home() {
       </section>
 
       {/* 2. Watch before you book Section */}
-      <section className="py-24 bg-[#f4f6f4]">
+      <section className="py-24 bg-[#fafaf7]">
         <Container>
           <div className="max-w-4xl mx-auto">
             <FadeUp>
               <motion.div
-                whileHover={{ y: -4, boxShadow: "0 24px 60px rgba(39,50,42,0.12)" }}
+                whileHover={{ y: -4, boxShadow: "0 24px 60px rgba(14,15,18,0.12)" }}
                 transition={{ type: "spring", stiffness: 200, damping: 20 }}
-                className="bg-white rounded-3xl p-8 md:p-12 border border-[#e2e6e2] shadow-sm"
+                className="bg-white rounded-3xl p-8 md:p-12 border border-[#e6e4de] shadow-sm"
               >
-                <h2 className="text-3xl font-bold mb-4 text-[#090b09]">Watch before you book</h2>
-                <p className="text-xl text-[#525854] mb-8 font-medium">How I think about building products.</p>
+                <h2 className="text-3xl font-bold mb-4 text-[#16171b]">Watch before you book</h2>
+                <p className="text-xl text-[#63615c] mb-8 font-medium">How I think about building products.</p>
 
-                <div className="bg-[#f8f9fa] rounded-2xl p-6 mb-8 border border-[#e2e6e2]">
-                  <p className="text-[#090b09] mb-4 font-medium">A 90-second breakdown of how I approach MVPs, what kills most product builds before they ship, and what I do differently.</p>
-                  <ul className="space-y-3 text-[#525854]">
+                <div className="bg-[#f3f2ed] rounded-2xl p-6 mb-8 border border-[#e6e4de]">
+                  <p className="text-[#16171b] mb-4 font-medium">A 90-second breakdown of how I approach MVPs, what kills most product builds before they ship, and what I do differently.</p>
+                  <ul className="space-y-3 text-[#63615c]">
                     {[
                       "Why most MVPs fail before launch",
                       "What I scope before writing a line of code",
@@ -437,7 +338,7 @@ export default function Home() {
                         viewport={{ once: true }}
                         transition={{ delay: i * 0.1, duration: 0.4, ease: "easeOut" }}
                       >
-                        <span className="text-[#27322a] font-bold">✓</span>
+                        <span className="text-[#0e0f12] font-bold">✓</span>
                         {item}
                       </motion.li>
                     ))}
@@ -448,10 +349,10 @@ export default function Home() {
                   href="https://cal.com/noumanakhan/20min"
                   target="_blank"
                   rel="noopener noreferrer"
-                  whileHover={{ scale: 1.04, boxShadow: "0 12px 32px rgba(217,254,164,0.4)" }}
+                  whileHover={{ scale: 1.04, boxShadow: "0 12px 32px rgba(198,165,104,0.4)" }}
                   whileTap={{ scale: 0.97 }}
                   transition={{ type: "spring", stiffness: 350, damping: 20 }}
-                  className="inline-block px-8 py-4 bg-[#d9fea4] hover:bg-[#c6f584] text-[#27322a] rounded-full font-bold text-lg transition-colors shadow-md shadow-[#d9fea4]/25 w-full sm:w-auto text-center border border-[#c6f584]/60 cursor-pointer"
+                  className="inline-block px-8 py-4 bg-[#c6a568] hover:bg-[#d8bd83] text-[#0e0f12] rounded-full font-bold text-lg transition-colors shadow-md shadow-[#c6a568]/25 w-full sm:w-auto text-center border border-[#d8bd83]/60 cursor-pointer"
                 >
                   Book a free 20-min call
                 </motion.a>
@@ -462,22 +363,22 @@ export default function Home() {
       </section>
 
       {/* 3. Way to work with me Section */}
-      <section id="work" className="py-24 bg-white border-t border-[#e2e6e2]">
+      <section id="engagement" className="py-24 bg-white border-t border-[#e6e4de]">
         <Container>
           <div className="max-w-4xl mx-auto">
             <FadeUp className="mb-16 text-center">
-              <h2 className="text-3xl md:text-4xl font-bold mb-6 text-[#090b09]">Way to work with me.</h2>
-              <p className="text-lg text-[#525854] leading-relaxed">Every engagement is led by me personally.</p>
+              <h2 className="text-3xl md:text-4xl font-bold mb-6 text-[#16171b]">Way to work with me.</h2>
+              <p className="text-lg text-[#63615c] leading-relaxed">Every engagement is led by me personally.</p>
             </FadeUp>
 
             <FadeUp delay={0.1}>
               <motion.div
-                whileHover={{ y: -4, boxShadow: "0 24px 60px rgba(39,50,42,0.10)" }}
+                whileHover={{ y: -4, boxShadow: "0 24px 60px rgba(14,15,18,0.10)" }}
                 transition={{ type: "spring", stiffness: 200, damping: 20 }}
-                className="bg-[#f4f6f4] rounded-3xl p-8 md:p-12 border border-[#e2e6e2] shadow-xs"
+                className="bg-[#fafaf7] rounded-3xl p-8 md:p-12 border border-[#e6e4de] shadow-xs"
               >
-                <h3 className="text-2xl font-bold mb-4 text-[#090b09]">You have an idea. Let's build it.</h3>
-                <p className="text-[#525854] mb-8">
+                <h3 className="text-2xl font-bold mb-4 text-[#16171b]">You have an idea. Let&apos;s build it.</h3>
+                <p className="text-[#63615c] mb-8">
                   From scoped architecture to deployed product. Fixed price, fixed timeline. No hourly billing, no scope creep, no surprises.
                 </p>
 
@@ -499,20 +400,20 @@ export default function Home() {
                       transition={{ delay: i * 0.08, duration: 0.4, ease: "easeOut" }}
                     >
                       <motion.span
-                        className="text-[#27322a] mt-1 font-bold"
+                        className="text-[#0e0f12] mt-1 font-bold"
                         animate={{ rotate: [0, 5, -5, 0] }}
                         transition={{ duration: 3, repeat: Infinity, delay: i * 0.3 }}
                       >
                         ✦
                       </motion.span>
-                      <span className="text-[#090b09] font-medium">{item}</span>
+                      <span className="text-[#16171b] font-medium">{item}</span>
                     </motion.div>
                   ))}
                 </div>
 
-                <div className="pt-8 border-t border-[#e2e6e2]">
-                  <p className="text-xl font-bold text-[#090b09]">
-                    From $3500 <span className="text-[#525854] font-normal">· Delivered in 4 to 8 weeks</span>
+                <div className="pt-8 border-t border-[#e6e4de]">
+                  <p className="text-xl font-bold text-[#16171b]">
+                    From $3500 <span className="text-[#63615c] font-normal">· Delivered in 4 to 8 weeks</span>
                   </p>
                 </div>
               </motion.div>
@@ -522,13 +423,13 @@ export default function Home() {
       </section>
 
       {/* 5. Bento Grid — beliefs */}
-      <section className="py-24 bg-[#f4f6f4]">
+      <section className="py-24 bg-[#fafaf7]">
         <Container>
           <FadeUp className="mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-center text-[#090b09]">What I believe about building.</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-center text-[#16171b]">What I believe about building.</h2>
           </FadeUp>
 
-          <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+          <div className="grid grid-cols-1 xl:grid-cols-3 gap-8 max-w-7xl mx-auto">
             {[
               {
                 num: "01",
@@ -542,19 +443,25 @@ export default function Home() {
                 body: "Founders ask for more features. I ask what problem we are actually solving. The best products I have shipped are often the ones with the least code: a tight system that does one thing exceptionally well and scales without breaking.",
                 dark: false,
               },
+              {
+                num: "03",
+                title: "Clarity before code",
+                body: "A clear scope, shared priorities, and honest trade-offs make better products than rushing into implementation. Aligning on the problem first keeps the build focused and the result useful.",
+                dark: true,
+              },
             ].map((card, i) => (
               <FadeUp key={i} delay={i * 0.15}>
                 <motion.div
                   whileHover={{ y: -6, scale: 1.015 }}
                   transition={{ type: "spring", stiffness: 250, damping: 22 }}
-                  className={`p-10 rounded-3xl border shadow-md transition-shadow hover:shadow-xl ${
+                  className={`h-full min-h-80 p-8 rounded-3xl border shadow-md transition-shadow hover:shadow-xl ${
                     card.dark
-                      ? "bg-[#27322a] border-[#3a473e] hover:border-[#d9fea4]/50 hover:shadow-[#d9fea4]/10"
-                      : "bg-[#d9fea4] border-[#c6f584] hover:border-[#27322a]/40"
+                      ? "bg-[#0e0f12] border-[#24252a] hover:border-[#c6a568]/50 hover:shadow-[#c6a568]/10"
+                      : "bg-[#c6a568] border-[#d8bd83] hover:border-[#0e0f12]/40"
                   }`}
                 >
                   <motion.div
-                    className={`text-5xl font-extrabold mb-6 ${card.dark ? "text-[#d9fea4]" : "text-[#27322a]/40"}`}
+                    className={`text-5xl font-extrabold mb-6 ${card.dark ? "text-[#c6a568]" : "text-[#0e0f12]/40"}`}
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
@@ -562,10 +469,10 @@ export default function Home() {
                   >
                     {card.num}
                   </motion.div>
-                  <h3 className={`text-2xl font-bold mb-4 ${card.dark ? "text-white" : "text-[#27322a]"}`}>
+                  <h3 className={`text-2xl font-bold mb-4 ${card.dark ? "text-white" : "text-[#0e0f12]"}`}>
                     {card.title}
                   </h3>
-                  <p className={`leading-relaxed ${card.dark ? "text-[#c5cec7]" : "text-[#27322a]/90 font-medium"}`}>
+                  <p className={`leading-relaxed ${card.dark ? "text-[#a8a296]" : "text-[#0e0f12]/90 font-medium"}`}>
                     {card.body}
                   </p>
                 </motion.div>
@@ -576,10 +483,10 @@ export default function Home() {
       </section>
 
       {/* 6. From conversation to live product */}
-      <section className="py-24 bg-white border-t border-[#e2e6e2]">
+      <section className="py-24 bg-white border-t border-[#e6e4de]">
         <Container>
           <FadeUp className="mb-16 text-center">
-            <h2 className="text-3xl md:text-4xl font-bold text-[#090b09]">From conversation to live product.</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-[#16171b]">From conversation to live product.</h2>
           </FadeUp>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
@@ -591,19 +498,19 @@ export default function Home() {
             ].map((step, i) => (
               <FadeUp key={step.num} delay={i * 0.1}>
                 <motion.div
-                  whileHover={{ y: -6, borderColor: "rgba(39,50,42,0.4)" }}
+                  whileHover={{ y: -6, borderColor: "rgba(14,15,18,0.4)" }}
                   transition={{ type: "spring", stiffness: 250, damping: 22 }}
-                  className="flex flex-col bg-[#f4f6f4] p-8 rounded-3xl border border-[#e2e6e2] shadow-xs hover:shadow-xl hover:shadow-[#d9fea4]/10 h-full"
+                  className="flex flex-col bg-[#fafaf7] p-8 rounded-3xl border border-[#e6e4de] shadow-xs hover:shadow-xl hover:shadow-[#c6a568]/10 h-full"
                 >
                   <motion.div
-                    className="text-[#d9fea4] bg-[#27322a] px-3 py-1 rounded-full font-mono font-bold text-sm w-fit mb-4"
+                    className="text-[#c6a568] bg-[#0e0f12] px-3 py-1 rounded-full font-mono font-bold text-sm w-fit mb-4"
                     whileHover={{ scale: 1.1 }}
                     transition={{ type: "spring", stiffness: 400 }}
                   >
                     {step.num}
                   </motion.div>
-                  <h3 className="text-xl font-bold mb-3 text-[#090b09]">{step.title}</h3>
-                  <p className="text-[#525854] text-sm leading-relaxed">{step.desc}</p>
+                  <h3 className="text-xl font-bold mb-3 text-[#16171b]">{step.title}</h3>
+                  <p className="text-[#63615c] text-sm leading-relaxed">{step.desc}</p>
                 </motion.div>
               </FadeUp>
             ))}
@@ -611,14 +518,14 @@ export default function Home() {
 
           <FadeUp delay={0.3} className="mt-16 text-center">
             <motion.div
-              whileHover={{ scale: 1.06, boxShadow: "0 16px 40px rgba(217,254,164,0.35)" }}
+              whileHover={{ scale: 1.06, boxShadow: "0 16px 40px rgba(198,165,104,0.35)" }}
               whileTap={{ scale: 0.96 }}
               transition={{ type: "spring", stiffness: 350, damping: 20 }}
               className="inline-block"
             >
               <Link
-                href="/contact"
-                className="inline-block px-8 py-4 bg-[#d9fea4] text-[#27322a] rounded-full font-bold text-lg hover:bg-[#c6f584] transition-colors shadow-lg shadow-[#d9fea4]/25 border border-[#c6f584]/60"
+                href="/#contact"
+                className="inline-block px-8 py-4 bg-[#c6a568] text-[#0e0f12] rounded-full font-bold text-lg hover:bg-[#d8bd83] transition-colors shadow-lg shadow-[#c6a568]/25 border border-[#d8bd83]/60"
               >
                 Start the Conversation
               </Link>
@@ -628,21 +535,30 @@ export default function Home() {
       </section>
 
       {/* Results Section */}
-      <section className="py-24 bg-[#d9fea4] text-[#27322a] text-center overflow-hidden relative">
-        <motion.div
-          className="absolute inset-0 -z-10"
-          animate={{ backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        />
+      <section className="py-20 bg-[#fafaf7]">
         <Container>
-          <FadeUp className="max-w-3xl mx-auto">
-            <h2 className="text-4xl md:text-5xl font-extrabold mb-6 text-[#27322a]">Results, not just deliverables.</h2>
-            <p className="text-xl text-[#27322a]/85 font-semibold leading-relaxed">
-              I measure success by what happens after I build.
-            </p>
-          </FadeUp>
+          <div className="flex min-h-[336px] flex-col items-center justify-center overflow-hidden rounded-3xl border border-[#d8bd83] bg-[#0e0f12] px-8 py-16 text-center shadow-xl shadow-[#c6a568]/10 sm:px-12 sm:py-20">
+            <FadeUp className="max-w-3xl mx-auto">
+              <h2 className="text-4xl md:text-5xl font-extrabold mb-6 text-[#c6a568]">Results, not just deliverables.</h2>
+              <p className="text-xl text-[#a8a296] font-semibold leading-relaxed">
+                I measure success by what happens after I build.
+              </p>
+            </FadeUp>
+          </div>
         </Container>
       </section>
+
+      <div aria-hidden="true" className="h-16 bg-[#fafaf7]" />
+
+      <div id="work" className="scroll-mt-24">
+        <WorkSection />
+      </div>
+      <div id="services" className="scroll-mt-24">
+        <Services />
+      </div>
+      <div id="contact" className="scroll-mt-24">
+        <Contact />
+      </div>
     </>
   );
 }

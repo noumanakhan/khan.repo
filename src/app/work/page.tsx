@@ -7,7 +7,7 @@ export const metadata = {
 
 export default function WorkPage() {
   return (
-    <div className="min-h-screen bg-[#f4f6f4]">
+    <div className="min-h-screen bg-[#fafaf7]">
       <WorkSection />
     </div>
   );

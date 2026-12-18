@@ -44,7 +44,7 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased scroll-smooth`}
     >
-      <body className="bg-white text-[#090b09] min-h-screen flex flex-col">
+      <body className="bg-[#fafaf7] text-[#16171b] min-h-screen flex flex-col">
         <Providers>
           <Navigation />
           <main className="flex-1 pt-16">{children}</main>

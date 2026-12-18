@@ -75,27 +75,27 @@ export default function ProjectCard({
         whileHover={{ scale: 1.015 }}
         transition={{ type: "spring", stiffness: 280, damping: 24 }}
         className="relative h-full flex flex-col rounded-3xl overflow-hidden
-                   bg-white border border-[#e0e5e0]
-                   shadow-[0_2px_16px_rgba(39,50,42,0.06)]
-                   hover:shadow-[0_20px_60px_rgba(39,50,42,0.13)]
+                   bg-white border border-[#e6e4de]
+                   shadow-[0_2px_16px_rgba(14,15,18,0.06)]
+                   hover:shadow-[0_20px_60px_rgba(14,15,18,0.13)]
                    transition-shadow duration-500"
       >
         {/* ── Cursor-tracked spotlight ─────────────────────────────────── */}
         <motion.div
           className="pointer-events-none absolute inset-0 z-0 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700"
           style={{
-            background: `radial-gradient(380px circle at ${glowX} ${glowY}, rgba(217,254,164,0.18) 0%, transparent 68%)`,
+            background: `radial-gradient(380px circle at ${glowX} ${glowY}, rgba(198,165,104,0.18) 0%, transparent 68%)`,
           }}
         />
 
         {/* ── Top shimmer border (gradient line) ───────────────────────── */}
         <div className="absolute inset-x-0 top-0 h-[2px] z-10 rounded-t-3xl
-                        bg-gradient-to-r from-transparent via-[#c6f584]/70 to-transparent
+                        bg-gradient-to-r from-transparent via-[#d8bd83]/70 to-transparent
                         opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
         {/* ── Image / Carousel ──────────────────────────────────────────── */}
         <div className="relative z-10 p-3 pb-0">
-          <div className="rounded-2xl overflow-hidden ring-1 ring-[#e0e5e0] group-hover:ring-[#c6f584]/50 transition-all duration-500">
+          <div className="rounded-2xl overflow-hidden ring-1 ring-[#e6e4de] group-hover:ring-[#d8bd83]/50 transition-all duration-500">
             <ImageCarousel images={project.images} alt={project.name} />
           </div>
         </div>
@@ -109,7 +109,7 @@ export default function ProjectCard({
               whileHover={{ scale: 1.08 }}
               transition={{ type: "spring", stiffness: 420 }}
               className="inline-flex items-center gap-1.5 rounded-full
-                         bg-[#27322a] text-[#d9fea4]
+                         bg-[#0e0f12] text-[#c6a568]
                          px-3 py-0.5 font-mono text-[11px] font-bold uppercase tracking-widest
                          shadow-sm select-none"
             >
@@ -121,7 +121,7 @@ export default function ProjectCard({
               <Link
                 href={`/work/${project.slug}`}
                 className="group/link inline-flex items-center gap-1 text-[11px] font-semibold
-                           text-[#525854] hover:text-[#27322a] transition-colors duration-200 font-mono"
+                           text-[#63615c] hover:text-[#0e0f12] transition-colors duration-200 font-mono"
               >
                 View case study
                 <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200
@@ -133,8 +133,8 @@ export default function ProjectCard({
           {/* Title + tagline */}
           <div>
             <Link href={`/work/${project.slug}`}>
-              <h3 className="text-[1.15rem] font-bold leading-snug text-[#090b09]
-                             group-hover:text-[#27322a] transition-colors duration-300 mb-1.5">
+              <h3 className="text-[1.15rem] font-bold leading-snug text-[#16171b]
+                             group-hover:text-[#0e0f12] transition-colors duration-300 mb-1.5">
                 {project.fullTitle}
               </h3>
             </Link>
@@ -144,7 +144,7 @@ export default function ProjectCard({
           </div>
 
           {/* Tech stack pills */}
-          <div className="flex flex-wrap gap-1.5 mt-auto pt-3 border-t border-[#eaeeea]">
+          <div className="flex flex-wrap gap-1.5 mt-auto pt-3 border-t border-[#e5e2dc]">
             {project.techStack.slice(0, 5).map((tech, ti) => (
               <motion.span
                 key={tech}
@@ -153,16 +153,16 @@ export default function ProjectCard({
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.08 + ti * 0.04, duration: 0.35 }}
                 whileHover={{ scale: 1.09, y: -1 }}
-                className="rounded-full border border-[#e0e5e0] bg-[#f6f8f6]
+                className="rounded-full border border-[#e6e4de] bg-[#f4f2ec]
                            px-2.5 py-0.5 font-mono text-[10.5px] font-medium
                            text-[#3a4740] cursor-default tracking-tight
-                           hover:border-[#c6f584] hover:bg-[#f0fce4] transition-colors duration-200"
+                           hover:border-[#d8bd83] hover:bg-[#eee7d9] transition-colors duration-200"
               >
                 {tech}
               </motion.span>
             ))}
             {project.techStack.length > 5 && (
-              <span className="rounded-full border border-[#e0e5e0] bg-[#f6f8f6]
+              <span className="rounded-full border border-[#e6e4de] bg-[#f4f2ec]
                                px-2.5 py-0.5 font-mono text-[10.5px] text-[#8a9290]">
                 +{project.techStack.length - 5}
               </span>
@@ -175,18 +175,18 @@ export default function ProjectCard({
           <Link
             href={`/work/${project.slug}`}
             className="group/cta flex w-full items-center justify-between
-                       rounded-xl bg-[#f6f8f6] border border-[#e0e5e0]
+                       rounded-xl bg-[#f4f2ec] border border-[#e6e4de]
                        px-4 py-2.5
-                       hover:bg-[#27322a] hover:border-[#27322a]
+                       hover:bg-[#0e0f12] hover:border-[#0e0f12]
                        transition-all duration-300 shadow-xs"
           >
-            <span className="text-[12px] font-semibold text-[#27322a] group-hover/cta:text-[#d9fea4] transition-colors duration-300 tracking-wide">
+            <span className="text-[12px] font-semibold text-[#0e0f12] group-hover/cta:text-[#c6a568] transition-colors duration-300 tracking-wide">
               Open full case study
             </span>
             <motion.span
               className="flex h-6 w-6 items-center justify-center rounded-full
-                         bg-[#27322a] text-[#d9fea4]
-                         group-hover/cta:bg-[#d9fea4] group-hover/cta:text-[#27322a]
+                         bg-[#0e0f12] text-[#c6a568]
+                         group-hover/cta:bg-[#c6a568] group-hover/cta:text-[#0e0f12]
                          transition-colors duration-300 shadow-sm"
               whileHover={{ rotate: 45 }}
               transition={{ type: "spring", stiffness: 400, damping: 18 }}

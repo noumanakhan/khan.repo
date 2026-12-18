@@ -61,18 +61,18 @@ export function ProjectCard({ project, index = 0 }: ProjectCardProps) {
         style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
         whileHover={{ scale: 1.02 }}
         transition={{ type: "spring", stiffness: 300, damping: 25 }}
-        className="h-full rounded-2xl overflow-hidden border border-[#e2e6e2] bg-white backdrop-blur-xl shadow-sm hover:shadow-2xl hover:shadow-[#d9fea4]/20 flex flex-col relative"
+        className="h-full rounded-2xl overflow-hidden border border-[#e6e4de] bg-white backdrop-blur-xl shadow-sm hover:shadow-2xl hover:shadow-[#c6a568]/20 flex flex-col relative"
       >
         {/* Dynamic gradient glow that follows cursor */}
         <motion.div
           className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-0"
           style={{
-            background: `radial-gradient(circle at ${glowX} ${glowY}, rgba(217,254,164,0.12) 0%, transparent 70%)`,
+            background: `radial-gradient(circle at ${glowX} ${glowY}, rgba(198,165,104,0.12) 0%, transparent 70%)`,
           }}
         />
 
         {/* Image Section */}
-        <div className="relative h-56 bg-gradient-to-br from-[#f4f6f4] to-slate-200 overflow-hidden z-10">
+        <div className="relative h-56 bg-gradient-to-br from-[#fafaf7] to-slate-200 overflow-hidden z-10">
           <motion.div
             className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent z-10"
             initial={{ opacity: 0 }}
@@ -95,7 +95,7 @@ export function ProjectCard({ project, index = 0 }: ProjectCardProps) {
           {/* Category Badge */}
           <div className="mb-3">
             <motion.span
-              className="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-[#d9fea4]/40 text-[#27322a] uppercase tracking-wide border border-[#c6f584]/60"
+              className="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-[#c6a568]/40 text-[#0e0f12] uppercase tracking-wide border border-[#d8bd83]/60"
               whileHover={{ scale: 1.05 }}
               transition={{ type: "spring", stiffness: 400 }}
             >
@@ -104,12 +104,12 @@ export function ProjectCard({ project, index = 0 }: ProjectCardProps) {
           </div>
 
           {/* Title */}
-          <h3 className="text-lg font-bold text-[#090b09] mb-2 line-clamp-2 group-hover:text-[#27322a] transition-colors duration-300">
+          <h3 className="text-lg font-bold text-[#16171b] mb-2 line-clamp-2 group-hover:text-[#0e0f12] transition-colors duration-300">
             {project.title}
           </h3>
 
           {/* Description */}
-          <p className="text-sm text-[#525854] mb-4 line-clamp-2">
+          <p className="text-sm text-[#63615c] mb-4 line-clamp-2">
             {project.description}
           </p>
 
@@ -123,20 +123,20 @@ export function ProjectCard({ project, index = 0 }: ProjectCardProps) {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 + ti * 0.05 }}
                 whileHover={{ scale: 1.1, y: -1 }}
-                className="px-2 py-1 text-xs rounded bg-[#f4f6f4] text-slate-700 border border-[#e2e6e2] cursor-default"
+                className="px-2 py-1 text-xs rounded bg-[#fafaf7] text-slate-700 border border-[#e6e4de] cursor-default"
               >
                 {tech}
               </motion.span>
             ))}
             {project.tech.length > 4 && (
-              <span className="px-2 py-1 text-xs rounded bg-[#f4f6f4] text-slate-500 border border-[#e2e6e2]">
+              <span className="px-2 py-1 text-xs rounded bg-[#fafaf7] text-slate-500 border border-[#e6e4de]">
                 +{project.tech.length - 4}
               </span>
             )}
           </div>
 
           {/* Links */}
-          <div className="flex gap-3 pt-4 border-t border-[#e2e6e2] mt-auto">
+          <div className="flex gap-3 pt-4 border-t border-[#e6e4de] mt-auto">
             <motion.a
               href={project.githubUrl}
               target="_blank"
@@ -144,7 +144,7 @@ export function ProjectCard({ project, index = 0 }: ProjectCardProps) {
               whileHover={{ scale: 1.04, y: -1 }}
               whileTap={{ scale: 0.96 }}
               transition={{ type: "spring", stiffness: 400, damping: 20 }}
-              className="flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-[#f4f6f4] text-[#090b09] hover:bg-[#e5e8e5] transition-colors text-sm font-medium border border-[#e2e6e2]"
+              className="flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-[#fafaf7] text-[#16171b] hover:bg-[#e5e8e5] transition-colors text-sm font-medium border border-[#e6e4de]"
             >
               <Code2 className="w-4 h-4" />
               Code
@@ -157,7 +157,7 @@ export function ProjectCard({ project, index = 0 }: ProjectCardProps) {
                 whileHover={{ scale: 1.04, y: -1 }}
                 whileTap={{ scale: 0.96 }}
                 transition={{ type: "spring", stiffness: 400, damping: 20 }}
-                className="flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-[#d9fea4] hover:bg-[#c6f584] text-[#27322a] transition-colors text-sm font-bold border border-[#c6f584]/60 shadow-sm hover:shadow-md hover:shadow-[#d9fea4]/30"
+                className="flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-[#c6a568] hover:bg-[#d8bd83] text-[#0e0f12] transition-colors text-sm font-bold border border-[#d8bd83]/60 shadow-sm hover:shadow-md hover:shadow-[#c6a568]/30"
               >
                 <ExternalLink className="w-4 h-4" />
                 Live
