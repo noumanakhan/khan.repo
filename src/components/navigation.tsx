@@ -27,11 +27,16 @@ export function Navigation() {
   }, []);
 
   const navItems = [
-    { label: "Home", href: "/#home" },
     { label: "Work", href: "/#work" },
     { label: "Services", href: "/#services" },
+    { label: "Blog", href: "/blog" },
     { label: "Contact", href: "/#contact" },
   ];
+
+  const isNavItemActive = (href: string) =>
+    href === "/blog"
+      ? pathname.startsWith("/blog")
+      : pathname === "/" && activeSection === href.slice(1);
 
   return (
     <>
@@ -62,7 +67,7 @@ export function Navigation() {
           {/* CENTER: Nav links */}
           <div className="hidden md:flex items-center gap-1 absolute left-1/2 -translate-x-1/2">
             {navItems.map((item, i) => {
-              const isActive = pathname === "/" && activeSection === item.href.slice(1);
+              const isActive = isNavItemActive(item.href);
               return (
                 <motion.div
                   key={item.href}
@@ -162,7 +167,7 @@ export function Navigation() {
             <div className="rounded-2xl bg-[#e6e4de]/82 backdrop-blur-2xl border border-[#e6e4de]/70 shadow-xl shadow-black/10 overflow-hidden">
               <div className="flex flex-col p-3 gap-1">
                 {navItems.map((item, i) => {
-                  const isActive = pathname === "/" && activeSection === item.href.slice(1);
+                  const isActive = isNavItemActive(item.href);
                   return (
                     <motion.div
                       key={item.href}

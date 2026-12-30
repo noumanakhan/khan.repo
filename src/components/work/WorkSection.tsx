@@ -1,13 +1,21 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useState } from "react";
 import { projects } from "@/data/projects";
 import ProjectCard from "./ProjectCard";
 import GeneralReviews from "./GeneralReviews";
 import { Container } from "@/components/container";
-import { ArrowUpRight, Briefcase, CalendarDays } from "lucide-react";
+import { ArrowUpRight, Briefcase, CalendarDays, ChevronDown, ChevronUp } from "lucide-react";
 
 export default function WorkSection() {
+  const [showAllProjects, setShowAllProjects] = useState(false);
+  const initialProjectCount = 9;
+  const displayedProjects = showAllProjects
+    ? projects
+    : projects.slice(0, initialProjectCount);
+  const remainingProjectCount = Math.max(projects.length - initialProjectCount, 0);
+
   return (
     <>
       {/* ── Hero Header ─────────────────────────────────────────────── */}
@@ -122,10 +130,33 @@ export default function WorkSection() {
             </div>
 
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {projects.map((project, i) => (
+              {displayedProjects.map((project, i) => (
                 <ProjectCard key={project.slug} project={project} index={i} />
               ))}
             </div>
+
+            {remainingProjectCount > 0 && (
+              <div className="mt-10 text-center">
+                <button
+                  type="button"
+                  onClick={() => setShowAllProjects((showAll) => !showAll)}
+                  aria-expanded={showAllProjects}
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#e6e4de] bg-white px-6 py-3 text-sm font-bold text-[#16171b] shadow-xs transition-all hover:border-[#0e0f12]/40 hover:bg-[#fafaf7] hover:text-[#0e0f12]"
+                >
+                  {showAllProjects ? (
+                    <>
+                      <span>Show Less Projects</span>
+                      <ChevronUp className="h-4 w-4 text-[#0e0f12]" />
+                    </>
+                  ) : (
+                    <>
+                      <span>See More Projects ({remainingProjectCount} more)</span>
+                      <ChevronDown className="h-4 w-4 text-[#0e0f12]" />
+                    </>
+                  )}
+                </button>
+              </div>
+            )}
 
             {/* General Reviews */}
             <GeneralReviews />
