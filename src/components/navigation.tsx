@@ -79,7 +79,7 @@ export function Navigation() {
                     href={item.href}
                     className={`relative px-4 py-2 rounded-full text-sm font-medium transition-colors duration-200 hover:bg-[#f3f2ed] ${isActive
                       ? "text-[#16171b] font-bold"
-                      : "text-[#63615c] hover:text-[#16171b]"
+                      : "text-black hover:text-[#16171b]"
                       }`}
                     onClick={() => setActiveSection(item.href.slice(1))}
                   >
@@ -112,7 +112,7 @@ export function Navigation() {
                 href="https://cal.com/noumanakhan/20min"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-5 py-1.5 text-sm font-bold text-[#0e0f12] bg-[#c6a568] hover:bg-[#d8bd83] rounded-full transition-colors shadow-sm hover:shadow-md hover:shadow-[#c6a568]/40 border border-[#d8bd83]/60 whitespace-nowrap cursor-pointer"
+                className="px-5 py-3 text-sm font-bold text-[#0e0f12] bg-[#c6a568] hover:bg-[#d8bd83] rounded-full transition-colors shadow-sm hover:shadow-md hover:shadow-[#c6a568]/40 border border-[#d8bd83]/60 whitespace-nowrap cursor-pointer"
               >
                 Book a Call
               </a>
@@ -179,7 +179,7 @@ export function Navigation() {
                         href={item.href}
                         className={`block w-full text-center py-2.5 px-4 rounded-xl text-sm font-medium transition-colors ${isActive
                           ? "text-[#16171b] font-bold bg-[#f3f2ed]"
-                          : "text-[#63615c] hover:bg-[#f3f2ed] hover:text-[#16171b]"
+                          : "text-black hover:bg-[#f3f2ed] hover:text-[#16171b]"
                           }`}
                           onClick={() => {
                             setActiveSection(item.href.slice(1));

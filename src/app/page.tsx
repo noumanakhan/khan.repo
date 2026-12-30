@@ -11,7 +11,7 @@ import Contact from "./contact/page";
 import { ChevronDown, Mail } from "lucide-react";
 import Image from "next/image";
 import dp from "./dp.jpeg";
-import heroBg from "../../hh.jpeg";
+import heroBg from "../../hhh.jpeg";
 
 // Reusable scroll-reveal wrapper
 function FadeUp({
@@ -68,7 +68,7 @@ export default function Home() {
   return (
     <>
       {/* Hero Section */}
-      <section id="home" className="relative min-h-[calc(100svh-4rem)] lg:min-h-[min(100vh,85vw)] flex items-center overflow-hidden bg-[#0e0f12] pt-8 pb-12 sm:pt-12 sm:pb-16 lg:py-0 scroll-mt-24">
+      <section id="home" className="relative -mt-16 min-h-[100svh] flex items-center overflow-x-clip bg-[#0e0f12] pt-8 pb-12 sm:pt-12 sm:pb-16 lg:py-0 scroll-mt-24">
         {/* Hero Background Photo & Scrim */}
         <div
           className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
@@ -111,7 +111,7 @@ export default function Home() {
           />
         </div>
 
-        <Container className="relative z-10 w-full">
+        <Container className="relative z-10 w-full pt-16 sm:pt-20 lg:pt-24">
           <div className="flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-12 py-6 sm:py-8 lg:py-12">
             {/* Left: Text Content */}
             <motion.div
