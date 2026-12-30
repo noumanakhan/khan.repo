@@ -5,7 +5,7 @@ import { projects } from "@/data/projects";
 import ProjectCard from "./ProjectCard";
 import GeneralReviews from "./GeneralReviews";
 import { Container } from "@/components/container";
-import { Briefcase } from "lucide-react";
+import { ArrowUpRight, Briefcase, CalendarDays } from "lucide-react";
 
 export default function WorkSection() {
   return (
@@ -84,7 +84,7 @@ export default function WorkSection() {
               className="flex items-center justify-center gap-6 pt-2"
             >
               {[
-                { label: "Projects", value: "6+" },
+                { label: "Projects", value: "13+" },
                 { label: "Industries", value: "4+" },
                 { label: "Years", value: "3+" },
               ].map(({ label, value }) => (
@@ -105,6 +105,22 @@ export default function WorkSection() {
       <section id="projects-grid" className="py-20 bg-[#fafaf7]">
         <Container>
           <div className="mx-auto max-w-6xl">
+            <div className="mb-8 flex justify-center">
+              <a
+                href="https://cal.com/noumanakhan/20min?overlayCalendar=true"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-[#d8bd83]/60
+                           bg-[#c6a568] px-6 py-3 text-sm font-bold text-[#0e0f12]
+                           shadow-md shadow-[#c6a568]/25 transition-all
+                           hover:-translate-y-0.5 hover:bg-[#d8bd83] hover:shadow-lg"
+              >
+                <CalendarDays className="h-4 w-4" />
+                Book Demo
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </div>
+
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {projects.map((project, i) => (
                 <ProjectCard key={project.slug} project={project} index={i} />

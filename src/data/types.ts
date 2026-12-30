@@ -13,8 +13,6 @@ export interface Project {
   tagline: string;        // one-line summary for the card
   description: string[];  // paragraphs / bullet points for the detail page
   techStack: string[];
-  demoUrl: string;
   images: string[];       // paths under /public, e.g. /projects/100xelevate/1.png
   feedback: FeedbackItem[];
-  credentials?: { login?: string; password: string }; // optional demo credentials
 }

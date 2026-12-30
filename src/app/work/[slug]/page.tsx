@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { projects, getProjectBySlug } from "@/data/projects";
 import ImageCarousel from "@/components/work/ImageCarousel";
 import { Container } from "@/components/container";
-import { ArrowLeft, ExternalLink, Code, Layers } from "lucide-react";
+import { ArrowLeft, Code, Layers } from "lucide-react";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -59,34 +59,6 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               </p>
             </div>
 
-            <div className="mt-6 flex flex-col gap-3">
-              <a
-                href={project.demoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#c6a568] hover:bg-[#d8bd83] px-6 py-3
-                           text-sm font-bold text-[#0e0f12] border border-[#d8bd83] shadow-md shadow-[#c6a568]/25 transition-all w-fit cursor-pointer"
-              >
-                <span>Live Demo</span>
-                <ExternalLink className="h-4 w-4" />
-              </a>
-
-              {/* Demo Credentials */}
-              {project.credentials && (
-                <div className="flex flex-wrap gap-x-5 gap-y-1 font-mono text-xs text-[#a8a296]">
-                  {project.credentials.login && (
-                    <span>
-                      <span>login :</span>{" "}
-                      <span className="text-white font-semibold">{project.credentials.login}</span>
-                    </span>
-                  )}
-                  <span>
-                    <span>password :</span>{" "}
-                    <span className="text-white font-semibold">{project.credentials.password}</span>
-                  </span>
-                </div>
-              )}
-            </div>
           </div>
         </Container>
       </section>
