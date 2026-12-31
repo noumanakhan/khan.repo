@@ -48,7 +48,7 @@ export function Navigation() {
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           style={{ maxWidth: "72rem" }}
-          className={`pointer-events-auto w-full flex items-center justify-between px-6 py-2 rounded-full border transition-all duration-300 ${scrolled
+          className={`pointer-events-auto w-full flex items-center justify-between pl-2 pr-6 py-2 sm:pl-4 md:px-6 rounded-full border transition-all duration-300 ${scrolled
               ? "bg-[#e6e4de]/78 backdrop-blur-2xl shadow-lg shadow-black/10 border-[#e6e4de]/70"
               : "bg-[#e6e4de]/70 backdrop-blur-2xl shadow-md shadow-black/10 border-[#e6e4de]/70"
             }`}
@@ -215,7 +215,7 @@ export function Navigation() {
                       href="https://cal.com/noumanakhan/20min"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group mt-2 inline-flex w-full items-center justify-between rounded-full bg-[#0e0f12] px-4 py-2 text-sm font-bold text-white"
+                      className="group mx-auto mt-2 flex w-fit items-center justify-center gap-3 rounded-full bg-[#0e0f12] px-4 py-2 text-sm font-bold text-white"
                       onClick={() => setIsOpen(false)}
                     >
                       <span>Book a Call</span>
