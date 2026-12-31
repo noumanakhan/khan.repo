@@ -69,7 +69,7 @@ export default function Home() {
     <>
       {/* Hero Section */}
       <section id="home" className="relative -mt-16 min-h-[100svh] flex items-center overflow-x-clip bg-[#0e0f12] pt-8 pb-12 sm:pt-12 sm:pb-16 lg:py-0 scroll-mt-24">
-        {/* Hero Background Photo & Scrim */}
+        {/* Hero Background Photo */}
         <div
           className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
           aria-hidden="true"
@@ -81,34 +81,9 @@ export default function Home() {
             sizes="100vw"
             preload
             placeholder="blur"
-            className="object-cover object-[81%_50%] md:object-[85%_50%] lg:object-[66%_50%] xl:object-[64%_50%] min-[1700px]:object-[74%_50%] opacity-30"
+            className="object-cover object-[81%_50%] md:object-[85%_50%] lg:object-[66%_50%] xl:object-[64%_50%] min-[1700px]:object-[74%_50%] blur-[4px] opacity-50"
           />
-          <div className="lg:hidden absolute inset-0 bg-gradient-to-b from-[#0e0f12]/45 via-[#0e0f12]/60 to-[#0e0f12]/85" />
-          <div className="hidden lg:block absolute inset-0 bg-gradient-to-r from-[#0e0f12]/70 via-[#0e0f12]/35 to-[#0e0f12]/10" />
-          <div className="hidden lg:block absolute inset-0 bg-gradient-to-b from-[#0e0f12]/25 via-transparent to-[#0e0f12]/55" />
-          <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-b from-transparent via-[#fafaf7]/70 to-[#fafaf7] backdrop-blur-sm" />
-        </div>
-
-        {/* Animated Ambient Glows */}
-        <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-          <motion.div
-            className="absolute top-20 left-10 w-96 h-96 bg-[#c6a568] rounded-full mix-blend-screen filter blur-[140px] opacity-[0.10]"
-            animate={{
-              x: [0, 30, -20, 0],
-              y: [0, -50, 20, 0],
-              scale: [1, 1.1, 0.9, 1],
-            }}
-            transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-          />
-          <motion.div
-            className="absolute bottom-20 left-1/4 w-96 h-96 bg-[#d8bd83] rounded-full mix-blend-screen filter blur-[140px] opacity-[0.07]"
-            animate={{
-              x: [0, -30, 20, 0],
-              y: [0, 40, -30, 0],
-              scale: [1, 0.9, 1.1, 1],
-            }}
-            transition={{ duration: 12, repeat: Infinity, ease: "easeInOut", delay: 3 }}
-          />
+          <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-b from-transparent via-[#fafaf7]/70 to-[#fafaf7]" />
         </div>
 
         <Container className="relative z-10 w-full pt-16 sm:pt-20 lg:pt-24">

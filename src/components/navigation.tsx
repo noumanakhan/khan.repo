@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -47,7 +47,7 @@ export function Navigation() {
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           style={{ maxWidth: "80rem" }} /* 80rem = max-w-7xl */
-          className={`pointer-events-auto w-full flex items-center justify-between px-6 py-5 rounded-full border transition-all duration-300 ${scrolled
+          className={`pointer-events-auto w-full flex items-center justify-between px-6 py-2 rounded-full border transition-all duration-300 ${scrolled
               ? "bg-[#e6e4de]/78 backdrop-blur-2xl shadow-lg shadow-black/10 border-[#e6e4de]/70"
               : "bg-[#e6e4de]/70 backdrop-blur-2xl shadow-md shadow-black/10 border-[#e6e4de]/70"
             }`}
@@ -104,7 +104,6 @@ export function Navigation() {
               initial={{ opacity: 0, scale: 0.85 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.5, duration: 0.35 }}
-              whileHover={{ scale: 1.06 }}
               whileTap={{ scale: 0.94 }}
               className="hidden md:block"
             >
@@ -112,9 +111,12 @@ export function Navigation() {
                 href="https://cal.com/noumanakhan/20min"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-5 py-3 text-sm font-bold text-[#0e0f12] bg-[#c6a568] hover:bg-[#d8bd83] rounded-full transition-colors shadow-sm hover:shadow-md hover:shadow-[#c6a568]/40 border border-[#d8bd83]/60 whitespace-nowrap cursor-pointer"
+                className="group inline-flex h-[46px] items-center gap-3 rounded-full bg-[#0e0f12] py-1.5 pl-5 pr-1.5 text-sm font-bold text-white whitespace-nowrap cursor-pointer"
               >
-                Book a Call
+                <span>Book a Call</span>
+                <span className="grid h-8 w-8 place-items-center rounded-full bg-[#c6a568] text-[#0e0f12] transition-transform duration-200 group-hover:-rotate-45">
+                  <ArrowRight className="h-4 w-4" />
+                </span>
               </a>
             </motion.div>
 
@@ -201,10 +203,13 @@ export function Navigation() {
                       href="https://cal.com/noumanakhan/20min"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="block w-full mt-2 py-2.5 text-center rounded-full text-sm font-bold text-[#0e0f12] bg-[#c6a568] hover:bg-[#d8bd83] transition-colors shadow-md"
+                      className="group mt-2 inline-flex w-full items-center justify-between rounded-full bg-[#0e0f12] px-4 py-2 text-sm font-bold text-white"
                       onClick={() => setIsOpen(false)}
                     >
-                      Book a Call
+                      <span>Book a Call</span>
+                      <span className="grid h-8 w-8 place-items-center rounded-full bg-[#c6a568] text-[#0e0f12] transition-transform duration-200 group-hover:-rotate-45">
+                        <ArrowRight className="h-4 w-4" />
+                      </span>
                     </a>
                   </motion.div>
                 </div>
