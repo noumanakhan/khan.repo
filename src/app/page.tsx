@@ -24,13 +24,13 @@ function FadeUp({
   className?: string;
 }) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const inView = useInView(ref, { once: true });
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, y: 32 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] }}
+      initial={{ opacity: 0 }}
+      animate={inView ? { opacity: 1 } : {}}
+      transition={{ duration: 0.22, delay: Math.min(delay, 0.04), ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
       {children}
@@ -44,18 +44,17 @@ export default function Home() {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.12,
-        delayChildren: 0.2,
+        staggerChildren: 0.04,
+        delayChildren: 0.04,
       },
     },
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 24 },
+    hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      y: 0,
-      transition: { duration: 0.6, ease: "easeOut" as const },
+      transition: { duration: 0.22, ease: "easeOut" as const },
     },
   };
 
@@ -102,7 +101,13 @@ export default function Home() {
                   animate={{ y: [0, -8, 0] }}
                   transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
                 >
-                  <Image src={dp} alt="Nouman A Khan" fill className="object-cover object-top" priority />
+                  <Image
+                    src={dp}
+                    alt="Nouman A Khan"
+                    fill
+                    sizes="(min-width: 640px) 128px, 112px"
+                    className="object-cover object-top"
+                  />
                 </motion.div>
               </motion.div>
 
@@ -177,9 +182,9 @@ export default function Home() {
                 className="relative h-64 w-64 xl:h-72 xl:w-72"
               >
                 <motion.div
-                  initial={{ opacity: 0, scale: 0.85, y: 30 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  initial={{ opacity: 0, scale: 0.92 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.25, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
                   className="w-full h-full"
                 >
                   <motion.div
@@ -188,7 +193,13 @@ export default function Home() {
                     className="relative w-full h-full rounded-full p-2 bg-gradient-to-tr from-[#c6a568] via-[#c6a568]/40 to-transparent shadow-2xl shadow-[#c6a568]/20"
                   >
                     <div className="relative w-full h-full rounded-full overflow-hidden ring-4 ring-[#0e0f12]">
-                      <Image src={dp} alt="Nouman A Khan" fill className="object-cover object-top" priority />
+                      <Image
+                        src={dp}
+                        alt="Nouman A Khan"
+                        fill
+                        sizes="(min-width: 1280px) 288px, 256px"
+                        className="object-cover object-top"
+                      />
                     </div>
                   </motion.div>
                 </motion.div>
@@ -227,9 +238,9 @@ export default function Home() {
                     target={social.label !== "Email" ? "_blank" : undefined}
                     rel="noopener noreferrer"
                     aria-label={social.label}
-                    initial={{ opacity: 0, y: 16 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.6 + i * 0.1, duration: 0.5, ease: "easeOut" }}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 0.15 + i * 0.025, duration: 0.22, ease: "easeOut" }}
                     whileHover={{ scale: 1.15, y: -3, boxShadow: "0 8px 24px rgba(198,165,104,0.25)" }}
                     whileTap={{ scale: 0.92 }}
                     className="p-3 rounded-full bg-[#17181b] border border-[#333438] text-slate-200 hover:bg-[#c6a568] hover:text-[#0e0f12] hover:border-[#c6a568] transition-colors duration-200 shadow-sm"
@@ -311,7 +322,7 @@ export default function Home() {
                         initial={{ opacity: 0, x: -16 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
-                        transition={{ delay: i * 0.1, duration: 0.4, ease: "easeOut" }}
+                        transition={{ delay: i * 0.025, duration: 0.18, ease: "easeOut" }}
                       >
                         <span className="text-[#0e0f12] font-bold">✓</span>
                         {item}
@@ -372,7 +383,7 @@ export default function Home() {
                       initial={{ opacity: 0, x: -12 }}
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true }}
-                      transition={{ delay: i * 0.08, duration: 0.4, ease: "easeOut" }}
+                      transition={{ delay: i * 0.02, duration: 0.18, ease: "easeOut" }}
                     >
                       <motion.span
                         className="text-[#0e0f12] mt-1 font-bold"
@@ -440,7 +451,7 @@ export default function Home() {
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
-                    transition={{ delay: 0.2 + i * 0.1 }}
+                    transition={{ delay: 0.03 + i * 0.025 }}
                   >
                     {card.num}
                   </motion.div>

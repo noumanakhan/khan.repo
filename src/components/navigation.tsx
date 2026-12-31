@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
@@ -11,11 +11,27 @@ export function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("#home");
+  const menuRef = useRef<HTMLDivElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 16);
     const handleHashChange = () => setActiveSection(window.location.hash || "#home");
+    const sections = ["work", "services", "contact"]
+      .map((id) => document.getElementById(id))
+      .filter((section): section is HTMLElement => section !== null);
+    const observer = new IntersectionObserver(() => {
+      const markerY = window.innerHeight * 0.4;
+      const activeSection = sections.find((section) => {
+        const bounds = section.getBoundingClientRect();
+        return bounds.top <= markerY && bounds.bottom > markerY;
+      });
+
+      setActiveSection(activeSection ? `#${activeSection.id}` : "#home");
+    }, { rootMargin: "-35% 0px -55% 0px" });
+
+    sections.forEach((section) => observer.observe(section));
     window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("hashchange", handleHashChange);
     window.addEventListener("popstate", handleHashChange);
@@ -24,14 +40,32 @@ export function Navigation() {
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("hashchange", handleHashChange);
       window.removeEventListener("popstate", handleHashChange);
+      observer.disconnect();
     };
-  }, []);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleOutsidePointerDown = (event: PointerEvent) => {
+      if (
+        event.target instanceof Node &&
+        !menuRef.current?.contains(event.target) &&
+        !menuButtonRef.current?.contains(event.target)
+      ) {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener("pointerdown", handleOutsidePointerDown);
+    return () => document.removeEventListener("pointerdown", handleOutsidePointerDown);
+  }, [isOpen]);
 
   const navItems = [
     { label: "Work", href: "/#work" },
     { label: "Services", href: "/#services" },
-    { label: "Blog", href: "/blog" },
     { label: "Contact", href: "/#contact" },
+    { label: "Blog", href: "/blog" },
   ];
 
   const isNavItemActive = (href: string) =>
@@ -58,7 +92,17 @@ export function Navigation() {
             whileHover={{ scale: 1.03 }}
             transition={{ type: "spring", stiffness: 400, damping: 20 }}
           >
-            <Link href="/#home" className="flex items-center gap-3 shrink-0">
+            <Link
+              href="/#home"
+              className="flex items-center gap-3 shrink-0"
+              onClick={() => {
+                setIsOpen(false);
+                if (pathname === "/") {
+                  window.scrollTo({ top: 0, behavior: "auto" });
+                  setActiveSection("#home");
+                }
+              }}
+            >
               <span className="relative block h-8 w-8 shrink-0">
                 <Image
                   src="/monogram.png"
@@ -96,11 +140,7 @@ export function Navigation() {
                     onClick={() => setActiveSection(item.href.slice(1))}
                   >
                     {isActive && (
-                      <motion.span
-                        layoutId="nav-active-pill"
-                        className="absolute inset-0 rounded-full bg-[#f3f2ed]"
-                        transition={{ type: "spring", stiffness: 350, damping: 30 }}
-                      />
+                      <span className="absolute inset-0 rounded-full bg-[#f3f2ed]" />
                     )}
                     <span className="relative z-10">{item.label}</span>
                   </Link>
@@ -134,6 +174,7 @@ export function Navigation() {
 
             {/* Mobile hamburger */}
             <motion.button
+              ref={menuButtonRef}
               whileHover={{ scale: 1.08 }}
               whileTap={{ scale: 0.9 }}
               className="md:hidden p-1.5 rounded-full text-[#16171b] hover:text-[#16171b] hover:bg-[#f3f2ed] transition-colors"
@@ -169,26 +210,14 @@ export function Navigation() {
       </div>
 
       {/* Mobile dropdown */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -12, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -12, scale: 0.97 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed top-[4.5rem] left-4 right-4 z-40 md:hidden"
-          >
+      {isOpen && (
+          <div ref={menuRef} className="fixed top-[4.5rem] left-4 right-4 z-40 md:hidden">
             <div className="rounded-2xl bg-[#e6e4de]/82 backdrop-blur-2xl border border-[#e6e4de]/70 shadow-xl shadow-black/10 overflow-hidden">
               <div className="flex flex-col p-3 gap-1">
-                {navItems.map((item, i) => {
+                {navItems.map((item) => {
                   const isActive = isNavItemActive(item.href);
                   return (
-                    <motion.div
-                      key={item.href}
-                      initial={{ opacity: 0, x: -12 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: i * 0.055, duration: 0.28, ease: "easeOut" }}
-                    >
+                    <div key={item.href}>
                       <Link
                         href={item.href}
                         className={`block w-full text-center py-2.5 px-4 rounded-xl text-sm font-medium transition-colors ${isActive
@@ -202,15 +231,11 @@ export function Navigation() {
                       >
                         {item.label}
                       </Link>
-                    </motion.div>
+                    </div>
                   );
                 })}
                 <div className="mt-1 pt-1 border-t border-[#e6e4de]">
-                  <motion.div
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: navItems.length * 0.055 + 0.04, duration: 0.28 }}
-                  >
+                  <div>
                     <a
                       href="https://cal.com/noumanakhan/20min"
                       target="_blank"
@@ -223,13 +248,12 @@ export function Navigation() {
                         <ArrowRight className="h-4 w-4" />
                       </span>
                     </a>
-                  </motion.div>
+                  </div>
                 </div>
               </div>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+      )}
     </>
   );
 }

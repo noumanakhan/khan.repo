@@ -57,7 +57,6 @@ export default function ImageCarousel({
               fill
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               className="object-contain p-1 rounded-lg"
-              priority={index === 0}
               onError={() => setErrorMap((p) => ({ ...p, [index]: true }))}
             />
           ) : (

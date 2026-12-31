@@ -37,58 +37,40 @@ export default function WorkSection() {
         <Container>
           <div className="relative z-10 text-center max-w-3xl mx-auto space-y-5">
             {/* Icon */}
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="flex justify-center"
-            >
+            <div className="flex justify-center">
               <span className="inline-flex items-center justify-center h-11 w-11 rounded-2xl
                                bg-[#c6a568]/10 border border-[#c6a568]/20 text-[#c6a568]">
                 <Briefcase className="h-5 w-5" />
               </span>
-            </motion.div>
+            </div>
 
             {/* Badge */}
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            >
+            <div>
               <span className="inline-block rounded-full bg-[#24252a] px-4 py-1
                                font-mono text-xs font-bold uppercase tracking-widest
                                text-[#c6a568] border border-[#3a3b3d]">
                 Selected Work &amp; Projects
               </span>
-            </motion.div>
+            </div>
 
             {/* Headline */}
-            <motion.h1
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+            <h1
               className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl"
             >
               Production systems &amp; products{" "}
               <span className="text-[#c6a568]">I&apos;ve shipped.</span>
-            </motion.h1>
+            </h1>
 
             {/* Sub */}
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            <p
               className="text-[#a8a296] text-base sm:text-lg leading-relaxed"
             >
               6 key projects — full‑stack platforms, government portals, logistics systems,
               and AI-powered assistants built for real users.
-            </motion.p>
+            </p>
 
             {/* Count row */}
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.30, ease: [0.22, 1, 0.36, 1] }}
+            <div
               className="flex items-center justify-center gap-6 pt-2"
             >
               {[
@@ -101,7 +83,7 @@ export default function WorkSection() {
                   <div className="text-xs font-mono text-[#a8a296] uppercase tracking-wider">{label}</div>
                 </div>
               ))}
-            </motion.div>
+            </div>
           </div>
         </Container>
 

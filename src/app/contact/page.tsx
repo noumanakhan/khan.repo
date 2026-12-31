@@ -1,32 +1,17 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { motion } from "framer-motion";
 import { Container } from "@/components/container";
 import { Mail, Phone, MapPin, ArrowUpRight } from "lucide-react";
 
-function FadeUp({
+function ContentGroup({
   children,
-  delay = 0,
   className = "",
 }: {
   children: React.ReactNode;
-  delay?: number;
   className?: string;
 }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 28 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
+  return <div className={className}>{children}</div>;
 }
 
 const GithubLogo = (props: React.SVGProps<SVGSVGElement>) => (
@@ -82,12 +67,7 @@ export default function Contact() {
           transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
         />
         <Container>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="max-w-2xl relative z-10"
-          >
+          <div className="max-w-2xl relative z-10">
             <motion.span
               className="inline-block rounded-full bg-[#24252a] px-3.5 py-1 text-xs font-mono font-bold uppercase tracking-widest text-[#c6a568] border border-[#3a3b3d] mb-4"
               whileHover={{ scale: 1.04 }}
@@ -109,7 +89,7 @@ export default function Contact() {
               Whether you have a project in mind, a question, or just want to
               connect — my inbox is always open. I typically respond within 24 hours.
             </p>
-          </motion.div>
+          </div>
         </Container>
       </section>
 
@@ -119,7 +99,7 @@ export default function Contact() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
 
             {/* Left — Contact Details */}
-            <FadeUp>
+            <ContentGroup>
               <h2 className="text-2xl font-bold mb-2 text-[#16171b]">Get in Touch</h2>
               <p className="text-[#63615c] mb-10">
                 Reach out through any of the channels below.
@@ -132,10 +112,6 @@ export default function Contact() {
                     <motion.a
                       key={i}
                       href={item.href}
-                      initial={{ opacity: 0, y: 16 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.45, delay: i * 0.1, ease: "easeOut" }}
                       whileHover={{ y: -3, scale: 1.015, boxShadow: "0 12px 32px rgba(198,165,104,0.15)" }}
                       whileTap={{ scale: 0.98 }}
                       className="group flex items-center gap-5 p-5 rounded-2xl bg-white border border-[#e6e4de] hover:border-[#0e0f12]/40 hover:bg-white shadow-xs transition-colors duration-200"
@@ -184,10 +160,6 @@ export default function Contact() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={s.label}
-                        initial={{ opacity: 0, scale: 0.7 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: i * 0.1, type: "spring", stiffness: 300, damping: 18 }}
                         whileHover={{ scale: 1.15, y: -3 }}
                         whileTap={{ scale: 0.9 }}
                         className="w-11 h-11 rounded-xl bg-white border border-[#e6e4de] flex items-center justify-center text-slate-700 hover:border-[#0e0f12] hover:text-[#0e0f12] hover:bg-[#c6a568]/30 shadow-xs transition-colors duration-200"
@@ -198,10 +170,10 @@ export default function Contact() {
                   })}
                 </div>
               </div>
-            </FadeUp>
+            </ContentGroup>
 
             {/* Right — Availability Card */}
-            <FadeUp delay={0.15} className="space-y-6">
+            <ContentGroup className="space-y-6">
               {/* Availability Status */}
               <motion.div
                 whileHover={{ y: -4, boxShadow: "0 16px 40px rgba(14,15,18,0.10)" }}
@@ -249,10 +221,6 @@ export default function Contact() {
                     <motion.li
                       key={i}
                       className="flex items-start gap-3 text-sm text-[#63615c]"
-                      initial={{ opacity: 0, x: -12 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: i * 0.08, duration: 0.35, ease: "easeOut" }}
                       whileHover={{ x: 3 }}
                     >
                       <motion.span
@@ -265,7 +233,7 @@ export default function Contact() {
                   ))}
                 </ul>
               </motion.div>
-            </FadeUp>
+            </ContentGroup>
           </div>
         </Container>
       </section>

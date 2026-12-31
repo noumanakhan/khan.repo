@@ -56,14 +56,6 @@ export default function ProjectCard({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 48 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{
-        duration: 0.65,
-        delay: index * 0.1,
-        ease: [0.22, 1, 0.36, 1],
-      }}
       style={{ perspective: 1200 }}
       className="group h-full"
     >
@@ -145,13 +137,9 @@ export default function ProjectCard({
 
           {/* Tech stack pills */}
           <div className="flex flex-wrap gap-1.5 mt-auto pt-3 border-t border-[#e5e2dc]">
-            {project.techStack.slice(0, 5).map((tech, ti) => (
+            {project.techStack.slice(0, 5).map((tech) => (
               <motion.span
                 key={tech}
-                initial={{ opacity: 0, y: 6 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.08 + ti * 0.04, duration: 0.35 }}
                 whileHover={{ scale: 1.09, y: -1 }}
                 className="rounded-full border border-[#e6e4de] bg-[#f4f2ec]
                            px-2.5 py-0.5 font-mono text-[10.5px] font-medium

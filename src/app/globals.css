@@ -102,11 +102,6 @@ body {
   100% { background-position: 0% 50%; }
 }
 
-/* Smooth page transitions */
-html {
-  scroll-behavior: smooth;
-}
-
 /* Premium focus ring */
 *:focus-visible {
   outline: 2px solid var(--accent);

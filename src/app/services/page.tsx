@@ -43,11 +43,7 @@ function ServiceCard({
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 48 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.65, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
+    <div
       style={{ perspective: 1200 }}
       className="group h-full"
     >
@@ -122,13 +118,9 @@ function ServiceCard({
 
           {/* Feature checklist */}
           <ul className="flex-1 space-y-2.5">
-            {service.items.map((item, ii) => (
+            {service.items.map((item) => (
               <motion.li
                 key={item}
-                initial={{ opacity: 0, x: -12 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.06 + ii * 0.055, duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
                 whileHover={{ x: 3 }}
                 className="flex items-center gap-2.5 text-[13px] text-[#4f4e4a] font-medium"
               >
@@ -149,7 +141,7 @@ function ServiceCard({
             {service.items.length} deliverables
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-[#0e0f12] opacity-70
+            <span className="h-2 w-2 rounded-full bg-emerald-500 opacity-70
                              group-hover:opacity-100 transition-opacity
                              animate-pulse" />
             <span className="font-mono text-[10.5px] font-semibold text-[#0e0f12]">
@@ -158,7 +150,7 @@ function ServiceCard({
           </span>
         </div>
       </motion.div>
-    </motion.div>
+    </div>
   );
 }
 
@@ -166,11 +158,9 @@ function ServiceCard({
 function TechCard({
   category,
   techs,
-  index,
 }: {
   category: string;
   techs: string[];
-  index: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const mouseX = useMotionValue(0);
@@ -189,11 +179,7 @@ function TechCard({
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.6, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
+    <div
       style={{ perspective: 1000 }}
       className="group h-full"
     >
@@ -220,13 +206,9 @@ function TechCard({
         <div className="relative z-10">
           <h3 className="text-[13px] font-bold uppercase tracking-widest text-[#0e0f12] mb-4 font-mono">{category}</h3>
           <ul className="space-y-2">
-            {techs.map((tech, ti) => (
+            {techs.map((tech) => (
               <motion.li
                 key={tech}
-                initial={{ opacity: 0, x: -8 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.05 + ti * 0.05, duration: 0.3 }}
                 whileHover={{ x: 3 }}
                 className="flex items-center gap-2 text-sm text-[#63615c]"
               >
@@ -241,7 +223,7 @@ function TechCard({
           </ul>
         </div>
       </motion.div>
-    </motion.div>
+    </div>
   );
 }
 
@@ -277,58 +259,40 @@ export default function Services() {
         <Container>
           <div className="relative z-10 text-center max-w-3xl mx-auto space-y-5">
             {/* Icon */}
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="flex justify-center"
-            >
+            <div className="flex justify-center">
               <span className="inline-flex items-center justify-center h-11 w-11 rounded-2xl
                                bg-[#c6a568]/10 border border-[#c6a568]/20 text-[#c6a568]">
                 <Layers className="h-5 w-5" />
               </span>
-            </motion.div>
+            </div>
 
             {/* Badge */}
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            >
+            <div>
               <span className="inline-block rounded-full bg-[#24252a] px-4 py-1
                                font-mono text-xs font-bold uppercase tracking-widest
                                text-[#c6a568] border border-[#3a3b3d]">
                 Expertise &amp; Solutions
               </span>
-            </motion.div>
+            </div>
 
             {/* Headline */}
-            <motion.h1
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+            <h1
               className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl"
             >
               What I Build &amp;{" "}
               <span className="text-[#c6a568]">Ship.</span>
-            </motion.h1>
+            </h1>
 
             {/* Sub */}
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            <p
               className="text-[#a8a296] text-base sm:text-lg leading-relaxed"
             >
               High-performance, scalable, and secure engineering solutions — from intelligent
               AI integrations to enterprise-grade web applications.
-            </motion.p>
+            </p>
 
             {/* Stats row */}
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.30, ease: [0.22, 1, 0.36, 1] }}
+            <div
               className="flex items-center justify-center gap-6 pt-2"
             >
               {[
@@ -341,7 +305,7 @@ export default function Services() {
                   <div className="text-xs font-mono text-[#a8a296] uppercase tracking-wider">{label}</div>
                 </div>
               ))}
-            </motion.div>
+            </div>
           </div>
         </Container>
 
@@ -363,11 +327,7 @@ export default function Services() {
       {/* ── Tech Stack ───────────────────────────────────────────────── */}
       <section className="py-20 border-t border-[#e6e4de] bg-[#fafaf7]">
         <Container>
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          <div
             className="text-center mb-12"
           >
             <span className="inline-block rounded-full bg-[#0e0f12] px-4 py-1
@@ -378,11 +338,11 @@ export default function Services() {
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#16171b] tracking-tight">
               My Tech Stack
             </h2>
-          </motion.div>
+          </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
-            {techStacks.map((stack, i) => (
-              <TechCard key={i} category={stack.category} techs={stack.techs} index={i} />
+            {techStacks.map((stack) => (
+              <TechCard key={stack.category} category={stack.category} techs={stack.techs} />
             ))}
           </div>
         </Container>
@@ -392,44 +352,29 @@ export default function Services() {
       <section className="py-20 bg-[#fafaf7]">
         <Container>
           <motion.div
-            initial={{ opacity: 0, y: 32 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            whileHover={{ scale: 1.01, boxShadow: "0 32px 80px rgba(198,165,104,0.30)" }}
+            transition={{ type: "spring", stiffness: 200, damping: 20 }}
+            className="rounded-3xl overflow-hidden border border-[#d8bd83]
+                       bg-[#0e0f12] shadow-xl shadow-[#c6a568]/10 relative"
           >
-            <motion.div
-              whileHover={{ scale: 1.01, boxShadow: "0 32px 80px rgba(198,165,104,0.30)" }}
-              transition={{ type: "spring", stiffness: 200, damping: 20 }}
-              className="rounded-3xl overflow-hidden border border-[#d8bd83]
-                         bg-[#0e0f12] shadow-xl shadow-[#c6a568]/10 relative"
-            >
               {/* Inner glow */}
               <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(198,165,104,0.12)_0%,transparent_65%)] pointer-events-none" />
 
               <div className="relative z-10 px-8 py-16 sm:px-12 sm:py-20 text-center">
-                <motion.h2
+                <h2
                   className="text-3xl sm:text-4xl font-extrabold text-white mb-4 tracking-tight"
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5 }}
                 >
                   Ready to start your project?
-                </motion.h2>
-                <motion.p
+                </h2>
+                <p
                   className="text-lg text-[#a8a296] mb-8 font-medium"
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.1 }}
                 >
                   Let&apos;s discuss your requirements and build something exceptional together.
-                </motion.p>
+                </p>
                 <LinkButton href="/#contact" variant="primary" size="lg">
                   Get in Touch
                 </LinkButton>
               </div>
-            </motion.div>
           </motion.div>
         </Container>
       </section>
