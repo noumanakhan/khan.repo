@@ -211,11 +211,11 @@ export default function Contact() {
                 <div className="flex items-center gap-3 mb-4">
                   <span className="relative flex h-3 w-3">
                     <motion.span
-                      className="absolute inline-flex h-full w-full rounded-full bg-[#0e0f12] opacity-75"
+                      className="absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"
                       animate={{ scale: [1, 2, 1], opacity: [0.75, 0, 0.75] }}
                       transition={{ duration: 1.8, repeat: Infinity, ease: "easeOut" }}
                     />
-                    <span className="relative inline-flex rounded-full h-3 w-3 bg-[#0e0f12]" />
+                    <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500" />
                   </span>
                   <span className="text-sm font-bold text-[#0e0f12] font-mono">
                     Available for new projects &amp; roles
