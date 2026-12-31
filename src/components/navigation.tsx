@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useState, useEffect } from "react";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
@@ -46,7 +47,7 @@ export function Navigation() {
           initial={{ y: -80, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          style={{ maxWidth: "80rem" }} /* 80rem = max-w-7xl */
+          style={{ maxWidth: "72rem" }}
           className={`pointer-events-auto w-full flex items-center justify-between px-6 py-2 rounded-full border transition-all duration-300 ${scrolled
               ? "bg-[#e6e4de]/78 backdrop-blur-2xl shadow-lg shadow-black/10 border-[#e6e4de]/70"
               : "bg-[#e6e4de]/70 backdrop-blur-2xl shadow-md shadow-black/10 border-[#e6e4de]/70"
@@ -57,7 +58,18 @@ export function Navigation() {
             whileHover={{ scale: 1.03 }}
             transition={{ type: "spring", stiffness: 400, damping: 20 }}
           >
-            <Link href="/#home" className="flex items-center shrink-0">
+            <Link href="/#home" className="flex items-center gap-3 shrink-0">
+              <span className="relative block h-8 w-8 shrink-0">
+                <Image
+                  src="/monogram.png"
+                  alt=""
+                  width={48}
+                  height={48}
+                  preload
+                  unoptimized
+                  className="absolute left-1/2 top-1/2 h-12 w-12 max-w-none -translate-x-1/2 -translate-y-1/2 rounded-full object-cover"
+                />
+              </span>
               <span className="text-[#16171b] font-extrabold text-base tracking-tight whitespace-nowrap">
                 Nouman A<span className="text-[#c6a568]">.</span> Khan
               </span>

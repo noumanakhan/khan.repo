@@ -22,9 +22,9 @@ export const metadata: Metadata = {
   keywords: ["Full Stack AI Engineer", "FastAPI", "LLM RAG", "Agentic RAG", "LangChain", "pgvector", "Qdrant", "React", "Next.js", "Node.js", "Python", "Docker", "PostgreSQL", "MySQL", "Hostinger VPS"],
   authors: [{ name: "Nouman Khan" }],
   icons: {
-    icon: "/nk.png",
-    shortcut: "/nk.png",
-    apple: "/apple-icon.png",
+    icon: "/monogram.png",
+    shortcut: "/monogram.png",
+    apple: "/monogram.png",
   },
   openGraph: {
     title: "Nouman Khan - Full Stack Developer",
